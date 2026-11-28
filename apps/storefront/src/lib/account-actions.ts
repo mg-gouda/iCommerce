@@ -173,12 +173,14 @@ export async function requestReturn(_: FormState, fd: FormData): Promise<FormSta
 export async function requestReset(_: FormState, fd: FormData): Promise<FormState> {
   const email = str(fd, "email")
   if (!EMAIL.test(email)) return { values: { email }, fieldErrors: { email: "email" } }
-  try {
-    await sdk.client.fetch("/password/forgot", { method: "POST", body: { actor_type: "customer", email, locale: routeLocale(fd) }, headers: await clientIp() })
-  } catch (e) {
-    if (status(e) === 429) return { values: { email }, message: "tooMany" }
-    throw e
-  }
+  // Plain fetch: the sdk JSON-parses every body and this route answers 204.
+  const res = await fetch(`${BACKEND}/password/forgot`, {
+    method: "POST",
+    headers: { "content-type": "application/json", ...(await clientIp()) },
+    body: JSON.stringify({ actor_type: "customer", email, locale: routeLocale(fd) }),
+  })
+  if (res.status === 429) return { values: { email }, message: "tooMany" }
+  if (!res.ok) throw new Error(`password/forgot ${res.status}`)
   return { ok: true, values: { email } }
 }
 
