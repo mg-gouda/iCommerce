@@ -26,6 +26,8 @@ module.exports = defineConfig({
   projectConfig: {
     databaseUrl: process.env.DATABASE_URL,
     redisUrl,
+    // Session cookie is Secure in production; COOKIE_SECURE=false only for local http smoke runs (never in staging/prod).
+    ...(process.env.COOKIE_SECURE === "false" ? { cookieOptions: { secure: false } } : {}),
     http: {
       storeCors: process.env.STORE_CORS!,
       adminCors: process.env.ADMIN_CORS!,
