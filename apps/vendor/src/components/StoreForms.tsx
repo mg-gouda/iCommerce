@@ -48,6 +48,9 @@ export function ProfileForm({ vendor }: { vendor: Vendor }) {
       <div className="md:col-span-2">
         <Textarea label={t("description")} name="description" defaultValue={v.description ?? ""} help={t("descriptionHelp")} />
       </div>
+      <div id="payout" className="scroll-mt-4 md:col-span-2">
+        <Textarea label={t("payout")} name="payout_details" dir="auto" maxLength={2000} defaultValue={v.payout_details ?? ""} help={t("payoutHelp")} />
+      </div>
       <div className="flex flex-col gap-2">
         {vendor.logo && <Image src={vendor.logo} alt={t("currentLogo")} width={64} height={64} className="size-16 rounded-md border border-line object-cover" />}
         <FileField label={t("logo")} name="logo" accept="image/png,image/jpeg,image/webp" help={t("logoHelp")} error={err("logo")} />

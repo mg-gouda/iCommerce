@@ -2,6 +2,7 @@ import { ArrowRight, FileText } from "lucide-react"
 import { getTranslations } from "next-intl/server"
 import { bidi } from "@icommerce/ui"
 import { PageHeader, panel } from "@/components/PageHeader"
+import { Onboarding } from "@/components/Onboarding"
 import { BreakdownTable, KpiTiles, RevenueChart, usd } from "@/components/Reports"
 import { Link } from "@/i18n/navigation"
 import { vendorApi } from "@/lib/api"
@@ -24,6 +25,7 @@ export default async function Dashboard() {
         actions={<Link href="/dashboard/reports" className="ic-btn no-underline">{t("allReports")} <ArrowRight size={16} aria-hidden className="rtl:-scale-x-100" /></Link>}
       />
       <div className="flex flex-col gap-6">
+        <Onboarding />
         <KpiTiles summary={summary} label={t("kpis")} />
         <div className="grid gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
           <RevenueChart series={summary.series} from={range.from} to={range.to} />

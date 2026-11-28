@@ -17,7 +17,10 @@ export type Vendor = {
   kyc_status: "none" | "submitted" | "verified" | "rejected"
   kyc_note: string | null
   kyc_files: { id: string; filename: string; mime_type: string }[] | null
+  payout_details: string | null
 }
+
+export type Onboarding = { dismissed: boolean; steps: Record<"profile" | "logo" | "payout" | "product" | "shipping", boolean> | null }
 
 export type VendorUser = { id: string; email: string; first_name: string | null; role: "owner" | "staff" }
 

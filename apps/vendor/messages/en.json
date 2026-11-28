@@ -126,7 +126,10 @@
     "reasonRequiredQuote": "Tell the buyer why you're declining.",
     "messageRequired": "Write a message first.",
     "tierAscending": "Each tier's quantity must be higher than the row above.",
-    "tierPrice": "This price is higher than the row above. Bigger quantities can't cost more per unit."
+    "tierPrice": "This price is higher than the row above. Bigger quantities can't cost more per unit.",
+    "passwordMismatch": "The two passwords don't match.",
+    "linkInvalid": "This link is invalid, already used or expired. Request a new link below.",
+    "tooMany": "Too many requests. Wait an hour, then try again."
   },
   "banner": {
     "note": "Note from iCommerce:",
@@ -179,7 +182,9 @@
     "currentLogo": "Current logo",
     "currentBanner": "Current banner",
     "save": "Save profile",
-    "saved": "Saved"
+    "saved": "Saved",
+    "payout": "Payout details",
+    "payoutHelp": "Bank name, account holder, IBAN or account number and SWIFT. Only iCommerce finance sees this."
   },
   "kyc": {
     "title": "Company verification (KYC)",
@@ -817,5 +822,35 @@
     "error": "Chat couldn’t load. Check your connection and try again.",
     "retry": "Try again",
     "unread": "{n, plural, one {# unread conversation} other {# unread conversations}}"
+  },
+  "forgot": {
+    "sub": "Enter your sign-in email. We'll send a link to set a new password.",
+    "email": "Email",
+    "submit": "Send reset link",
+    "sent": "If {email} has a seller account, a reset link is on its way. It works once, within 1 hour.",
+    "back": "Back to sign in"
+  },
+  "setPassword": {
+    "sub": "Choose a password for your vendor portal.",
+    "password": "New password",
+    "confirm": "Confirm password",
+    "help": "At least 8 characters.",
+    "submit": "Set password and sign in",
+    "newLink": "Request a new link",
+    "missing": "This page needs the link from your email. Open the email again, or request a new link."
+  },
+  "onboarding": {
+    "title": "Get your store ready",
+    "progress": "{done} of {total} done",
+    "dismiss": "Hide checklist",
+    "done": "Done",
+    "todo": "To do",
+    "steps": {
+      "profile": "Complete your store profile (about, phone, city)",
+      "logo": "Upload your logo",
+      "payout": "Add payout details",
+      "product": "Add your first product",
+      "shipping": "Set a shipping option"
+    }
   }
 }
