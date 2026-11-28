@@ -1,12 +1,19 @@
+import type { Metadata } from "next"
 import { getLocale, getTranslations } from "next-intl/server"
 import { Badge } from "@icommerce/ui"
 import { Header } from "@/components/Header"
 import { RfqQuickForm } from "@/components/RfqForms"
 import { ProductGrid, tileFromProduct } from "@/components/ProductGrid"
 import { Link } from "@/i18n/navigation"
+import { pageMeta } from "@/lib/seo"
 import { listCategories, listProducts } from "@/lib/store"
 
 const VENDOR_PORTAL = process.env.NEXT_PUBLIC_VENDOR_PORTAL_URL ?? "http://localhost:3001"
+
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("meta")
+  return pageMeta({ locale: await getLocale(), path: "/", description: t("description") })
+}
 
 export default async function Home() {
   const [t, tb] = await Promise.all([getTranslations("home"), getTranslations("b2b")])

@@ -7,13 +7,14 @@ import { Breadcrumbs, Header } from "@/components/Header"
 import { ProductGrid, tileFromDoc } from "@/components/ProductGrid"
 import { VendorMark } from "@/components/VendorMark"
 import { searchProducts } from "@/lib/search"
+import { pageMeta } from "@/lib/seo"
 import { getVendor, isVerified } from "@/lib/store"
 
 type Props = { params: Promise<{ handle: string }> }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const v = await getVendor((await params).handle)
-  return v ? { title: `${v.name} · iCommerce`, description: v.description ?? undefined } : {}
+  return v ? pageMeta({ locale: await getLocale(), path: `/v/${v.handle}`, title: v.name, description: v.description, image: v.logo }) : {}
 }
 
 export default async function VendorPage({ params }: Props) {
@@ -33,7 +34,7 @@ export default async function VendorPage({ params }: Props) {
         <section className="overflow-hidden rounded-lg border border-line bg-surface">
           {v.banner && (
             <div className="relative aspect-[4/1] max-h-64 w-full bg-ground">
-              <Image src={v.banner} alt="" fill sizes="100vw" className="object-cover" priority />
+              <Image src={v.banner} alt="" fill sizes="100vw" className="object-cover" preload loading="eager" fetchPriority="high" />
             </div>
           )}
           <div className="flex flex-wrap items-center gap-4 p-5 md:p-6">

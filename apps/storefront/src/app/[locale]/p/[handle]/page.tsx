@@ -12,13 +12,45 @@ import { descriptionHtml, descriptionText } from "@/lib/html"
 import { getTiers } from "@/lib/p3/api"
 import { buyingMode } from "@/lib/p3/mode"
 import { token } from "@/lib/session"
-import { compareAtOf, getProduct, isRetail, isVerified, priceOf } from "@/lib/store"
+import { abs, breadcrumbs, JsonLd, pageMeta } from "@/lib/seo"
+import { compareAtOf, getProduct, isRetail, isVerified, priceOf, type Product } from "@/lib/store"
 
 type Props = { params: Promise<{ handle: string }> }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const p = await getProduct((await params).handle)
-  return p ? { title: `${p.title} · iCommerce`, description: p.description ? descriptionText(p.description) : undefined } : {}
+  if (!p) return {}
+  return pageMeta({
+    locale: await getLocale(), path: `/p/${p.handle}`, title: p.title,
+    description: p.description ? descriptionText(p.description) : null, image: p.thumbnail ?? p.images[0]?.url,
+  })
+}
+
+/** schema.org Product + Offer (USD, in stock: catalog items don't track inventory) for rich results. */
+function productLd(p: Product, locale: string, price: number | null, images: string[]) {
+  const url = abs(locale, `/p/${p.handle}`)
+  const v = p.vendor
+  return {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: p.title,
+    url,
+    image: images.filter((i) => i.startsWith("http")),
+    ...(p.description && { description: descriptionText(p.description).slice(0, 5000) }),
+    ...(p.variants[0]?.sku && { sku: p.variants[0].sku }),
+    ...(p.categories[0] && { category: p.categories[0].name }),
+    ...(v && { brand: { "@type": "Brand", name: v.name } }),
+    ...(price != null && {
+      offers: {
+        "@type": "Offer",
+        url,
+        price: price.toFixed(2),
+        priceCurrency: "USD",
+        availability: "https://schema.org/InStock",
+        ...(v && { seller: { "@type": "Organization", name: v.name, url: abs(locale, `/v/${v.handle}`) } }),
+      },
+    }),
+  }
 }
 
 export default async function ProductPage({ params }: Props) {
@@ -31,7 +63,8 @@ export default async function ProductPage({ params }: Props) {
   const chat = `/account/messages?kind=product&ref=${encodeURIComponent(p.id)}`
   const chatHref = process.env.NEXT_PUBLIC_TALKJS_APP_ID ? (signedIn ? chat : `/login?next=${encodeURIComponent(chat)}`) : null
   const tiers = wholesale ? ((await getTiers(p.id)) ?? []) : null
-  const region = new Intl.DisplayNames([await getLocale()], { type: "region" })
+  const locale = await getLocale()
+  const region = new Intl.DisplayNames([locale], { type: "region" })
   const e = p.product_extra
   const v = p.vendor
   const price = priceOf(p)
@@ -58,6 +91,14 @@ export default async function ProductPage({ params }: Props) {
   return (
     <>
       <Header />
+      <JsonLd data={productLd(p, locale, price, images)} />
+      <JsonLd
+        data={breadcrumbs([
+          { name: t("home"), url: abs(locale, "/") },
+          ...(cat ? [{ name: cat.name, url: abs(locale, `/c/${cat.handle}`) }] : []),
+          { name: p.title, url: abs(locale, `/p/${p.handle}`) },
+        ])}
+      />
       <main className="mx-auto flex max-w-[1360px] flex-col gap-6 px-4 pt-5 pb-12 md:px-8">
         <Breadcrumbs items={[{ href: "/", label: t("home") }, ...(cat ? [{ href: `/c/${cat.handle}`, label: cat.name }] : []), { label: p.title }]} />
 
