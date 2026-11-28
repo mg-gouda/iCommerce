@@ -24,7 +24,7 @@ export const PostVendorApply = z
   })
   .strict()
 
-export const PostVendorMe = z.object(profile).partial().strict()
+export const PostVendorMe = z.object({ ...profile, payout_details: z.string().max(2000).nullish() }).partial().strict()
 
 // Quantities may be fractional (2.5 t, 0.25 m²): positive, at most 3 decimals.
 export const isQty = (n: number) => n > 0 && /^\d+(\.\d{1,3})?$/.test(String(n))
