@@ -27,8 +27,8 @@ export async function GET(req: AuthenticatedMedusaRequest, res: MedusaResponse) 
 
 // Replaces all tiers (same tiers on every variant). [] clears.
 export async function PUT(req: AuthenticatedMedusaRequest, res: MedusaResponse) {
+  const vendor = await ownedOr404(req) // 404 before 400: others' ids answer the same whatever the body
   const { tiers } = parse(Tiers, req.body)
-  const vendor = await ownedOr404(req)
   if (tiers.length) await assertCanB2b(req.scope, vendor.id) // P4: Starter has no B2B; clearing is always allowed
   await setTiers(req.scope, req.params.id, tiers)
   res.json({ tiers: await getTiers(req.scope, req.params.id) })
