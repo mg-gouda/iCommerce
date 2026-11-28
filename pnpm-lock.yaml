@@ -7,6 +7,10 @@ settings:
 overrides:
   '@types/react': 19.3.0
   '@types/react-dom': 19.3.0
+  lodash@<4.18.0: 4.18.1
+  body-parser@<1.20.9: 1.20.9
+  follow-redirects@<1.16.2: 1.16.3
+  zod@>=4 <4.6.6: 4.6.7
 
 importers:
 
@@ -29,10 +33,10 @@ importers:
         version: 2.21.2(@types/node@22.20.5)
       '@medusajs/framework':
         specifier: 2.21.2
-        version: 2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5)
+        version: 2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7)
       '@medusajs/medusa':
         specifier: 2.21.2
-        version: 2.21.2(641e321a8e4875aa3d627859f6b12d27)
+        version: 2.21.2(a4aa02bffc9a199302a82298c3c0b494)
       '@medusajs/ui':
         specifier: 4.2.6
         version: 4.2.6(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(typescript@5.9.3)
@@ -49,8 +53,8 @@ importers:
         specifier: 0.62.0
         version: 0.62.0
       multer:
-        specifier: 2.4.0
-        version: 2.4.0
+        specifier: 2.5.0
+        version: 2.5.0
       sanitize-html:
         specifier: 2.17.5
         version: 2.17.5
@@ -60,7 +64,7 @@ importers:
         version: link:../../packages/config
       '@medusajs/test-utils':
         specifier: 2.21.2
-        version: 2.21.2(@medusajs/core-flows@2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5)))(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5))(@medusajs/medusa@2.21.2)
+        version: 2.21.2(@medusajs/core-flows@2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7)))(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7))(@medusajs/medusa@2.21.2)
       '@swc/core':
         specifier: 1.16.13
         version: 1.16.13(@swc/helpers@0.5.23)
@@ -113,11 +117,11 @@ importers:
         specifier: 1.55.0
         version: 1.55.0(@types/react@19.3.0)(react@19.3.0)
       next:
-        specifier: 16.4.0
-        version: 16.4.0(@opentelemetry/api@1.9.1)(@types/node@22.20.5)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
+        specifier: 16.4.6
+        version: 16.4.6(@opentelemetry/api@1.9.1)(@types/node@22.20.5)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
       next-intl:
         specifier: 4.14.9
-        version: 4.14.9(@swc/helpers@0.5.23)(@types/react@19.3.0)(next@16.4.0(@opentelemetry/api@1.9.1)(@types/node@22.20.5)(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(react@19.3.0)
+        version: 4.14.9(@swc/helpers@0.5.23)(@types/react@19.3.0)(next@16.4.6(@opentelemetry/api@1.9.1)(@types/node@22.20.5)(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(react@19.3.0)
       react:
         specifier: 19.3.0
         version: 19.3.0
@@ -165,11 +169,11 @@ importers:
         specifier: 1.55.0
         version: 1.55.0(@types/react@19.3.0)(react@19.3.0)
       next:
-        specifier: 16.4.0
-        version: 16.4.0(@opentelemetry/api@1.9.1)(@types/node@22.20.5)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
+        specifier: 16.4.6
+        version: 16.4.6(@opentelemetry/api@1.9.1)(@types/node@22.20.5)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
       next-intl:
         specifier: 4.14.9
-        version: 4.14.9(@swc/helpers@0.5.23)(@types/react@19.3.0)(next@16.4.0(@opentelemetry/api@1.9.1)(@types/node@22.20.5)(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(react@19.3.0)
+        version: 4.14.9(@swc/helpers@0.5.23)(@types/react@19.3.0)(next@16.4.6(@opentelemetry/api@1.9.1)(@types/node@22.20.5)(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(react@19.3.0)
       react:
         specifier: 19.3.0
         version: 19.3.0
@@ -211,8 +215,8 @@ importers:
         specifier: ^9
         version: 9.39.5(jiti@2.7.0)
       eslint-config-next:
-        specifier: 16.4.0
-        version: 16.4.0(@typescript-eslint/parser@8.71.1(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3))(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3)
+        specifier: 16.4.6
+        version: 16.4.6(@typescript-eslint/parser@8.71.1(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3))(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3)
       typescript-eslint:
         specifier: 8.71.1
         version: 8.71.1(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3)
@@ -255,8 +259,8 @@ importers:
         specifier: 9.39.5
         version: 9.39.5(jiti@2.7.0)
       next:
-        specifier: 16.4.0
-        version: 16.4.0(@opentelemetry/api@1.9.1)(@types/node@22.20.5)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
+        specifier: 16.4.6
+        version: 16.4.6(@opentelemetry/api@1.9.1)(@types/node@22.20.5)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
       react:
         specifier: 19.3.0
         version: 19.3.0
@@ -1029,7 +1033,7 @@ packages:
       valibot: '>=0.31.0 || ^1.0.0-beta.4 || ^1.0.0-rc'
       vest: '>=3.0.0'
       yup: ^1.0.0
-      zod: ^3.25.0 || ^4.0.0
+      zod: 4.6.7
     peerDependenciesMeta:
       '@sinclair/typebox':
         optional: true
@@ -1982,60 +1986,60 @@ packages:
       '@emnapi/core': ^1.7.1 || ^2.0.0-alpha.4
       '@emnapi/runtime': ^1.7.1 || ^2.0.0-alpha.4
 
-  '@next/env@16.4.0':
-    resolution: {integrity: sha512-pyLlT5oafGlX8X7xjgGNXz5dNIDSxREm+qD6i9VLSZiZFopA/XWl8NM/KPmLx/8EG/++c49iid3gNWSQW1+2dQ==}
+  '@next/env@16.4.6':
+    resolution: {integrity: sha512-SunBjJ6t+oBtecS3dTjdVuMhUogP5wD/vrGL5EVuQYM1iS4O5ilL51HkiJ3sPjMzRHiCChvr4dbaSJbR7F3lxA==}
 
-  '@next/eslint-plugin-next@16.4.0':
-    resolution: {integrity: sha512-ffeflB/dL8RrvWejQximw01pOpKHN692Y3FjDB82DCd0YVvXvBD6vY7mcZp27yvSVFVM6wA73xVodEKF4spizA==}
+  '@next/eslint-plugin-next@16.4.6':
+    resolution: {integrity: sha512-HdqERVOafOD8JaUSAkwf9aSu/1rsHlkN8C5GcXYBH3C/z1MxBhZFxB5rz/xqMMRiIj7r9tIv8OCLQ9JWUxCvWA==}
 
-  '@next/swc-darwin-arm64@16.4.0':
-    resolution: {integrity: sha512-yyZ+9MgViAKLLb5l1gPBGjRwnq3teNLb5Zx6JEw8LzNSTjlsnp+baUHFxTgl7PpjCmKf48VQfyipG1eBflb48Q==}
+  '@next/swc-darwin-arm64@16.4.6':
+    resolution: {integrity: sha512-kJ4VVZkley17xKaJx72QN2IBqjrj7zenCQZaUF0l9ShS/1Mt2kW4+Z5KGG6vgr3L/J562xTOizVyM1iA/u5nlg==}
     engines: {node: '>= 10'}
     cpu: [arm64]
     os: [darwin]
 
-  '@next/swc-darwin-x64@16.4.0':
-    resolution: {integrity: sha512-RePEEejEj1Auf5s9qEcG0JbcDP3ceNUS/ofNX8AhxzgIjTVlZIHMatlp16YplcSMpsVo/ZMQHJTjbMYJznjGUg==}
+  '@next/swc-darwin-x64@16.4.6':
+    resolution: {integrity: sha512-eIPGZIqC+8JKaeZmvnCANJQF4xWkkHqSnAAajtFxgwDMAOnCgxNvP52SeWZ41PyVwoe+Le/NQuZSaQ8j7YshSA==}
     engines: {node: '>= 10'}
     cpu: [x64]
     os: [darwin]
 
-  '@next/swc-linux-arm64-gnu@16.4.0':
-    resolution: {integrity: sha512-HhsyCqd+NpmvDDVY/LqkAN24f+QVvXh3ie+PfcwKinWL2Mu826JymQxJXGjAIfmJ4VlHjp4Pe/nZtXtUoEMAqw==}
+  '@next/swc-linux-arm64-gnu@16.4.6':
+    resolution: {integrity: sha512-9nI6O8vvczH2D9ZNdMGqb/3NuT15T9ksOZnAmx9/gjF2cOi74+xxyf1Hk96uIMfm14c9y6wHeBq6SH8g6udvcA==}
     engines: {node: '>= 10'}
     cpu: [arm64]
     os: [linux]
     libc: [glibc]
 
-  '@next/swc-linux-arm64-musl@16.4.0':
-    resolution: {integrity: sha512-sN9Pf+Zh+RpZAOmbR7d8KAA8T61CVhawtbEJ2Bk6QrRzx6Z/6haaF4UiwBzytM96GRRRWZh9/WALIEO3npMamA==}
+  '@next/swc-linux-arm64-musl@16.4.6':
+    resolution: {integrity: sha512-7/qPhTxDp2ScluOJOhLuhWmlA17o1yZ0SIgpISBCpBxXgtnK4+KGywBpFkfLPiU1rnSM1faFGzYkH6i7JdTrqA==}
     engines: {node: '>= 10'}
     cpu: [arm64]
     os: [linux]
     libc: [musl]
 
-  '@next/swc-linux-x64-gnu@16.4.0':
-    resolution: {integrity: sha512-D5M5xLWQVd1CvR+L7BickM1weRfmM41x3L1NWcnKY/oyJJqr1qwaCgmu3dMAhLBOMdZwSuDCRV6DJRRpiUkbDQ==}
+  '@next/swc-linux-x64-gnu@16.4.6':
+    resolution: {integrity: sha512-oOpbNa8XOW1qCGd9VvzC4fbkkRxEls7/WI6tz+YHC0xRA7KpV1U7DrAnCPjzVyOk/karzWEepCOcTIDmwK8FwQ==}
     engines: {node: '>= 10'}
     cpu: [x64]
     os: [linux]
     libc: [glibc]
 
-  '@next/swc-linux-x64-musl@16.4.0':
-    resolution: {integrity: sha512-8d5WLS6a9YalqpOgXdlbvonFu+sIgjA+CO6tGzetrpPVcUL56foa7B7664h41rAlbLi5fJwK4vWji3zf4QDy+w==}
+  '@next/swc-linux-x64-musl@16.4.6':
+    resolution: {integrity: sha512-aM8CZ+OR2EwXaAYw7KGkW2GDmNDsLBIRe1MMRZCJPTdw/xhTD0IMUVO4sf3KqrzuRouGzwwLZn34+gFeVXiUQA==}
     engines: {node: '>= 10'}
     cpu: [x64]
     os: [linux]
     libc: [musl]
 
-  '@next/swc-win32-arm64-msvc@16.4.0':
-    resolution: {integrity: sha512-sQuOIiW3snb48UwrBcDMvFA/u03qtw2LeuSIxFIQ9AJuW9UG/4Ddsfo+eV73PnZwBhyncMtsKVh7PrzMol2/fA==}
+  '@next/swc-win32-arm64-msvc@16.4.6':
+    resolution: {integrity: sha512-U0p7/tEtqvHX2crhd841CDwKtp5CFkKXVjOhmfccR3Pvp64sj8KBwRqsvltqLOwVBbj0NtkxwXSDpEHYGbxeXQ==}
     engines: {node: '>= 10'}
     cpu: [arm64]
     os: [win32]
 
-  '@next/swc-win32-x64-msvc@16.4.0':
-    resolution: {integrity: sha512-6/33lCuxpdHUy27RegyGM/5uTpF7YZd3UR4D0gpkOA/tWY5YR7msbQjqPgCZmSmxrrTLGCXYA4A8vT2H5DPGTQ==}
+  '@next/swc-win32-x64-msvc@16.4.6':
+    resolution: {integrity: sha512-3ZG15/5WIdlTQsIEvc9sPTTSL5XFrlLklIKmfF4fwsDnoAhu6NcBDXsk3mbGxNyo6aVLEGex+fHCv2MahY7a9g==}
     engines: {node: '>= 10'}
     cpu: [x64]
     os: [win32]
@@ -4241,8 +4245,8 @@ packages:
   bl@4.1.0:
     resolution: {integrity: sha512-1W07cM9gS6DcLperZfFSj+bWLtaPGSOHWhPiGzXmvVJbRLdG82sH/Kn8EtW1VqWVA54AKf2h5k5BbnIbwF3h6w==}
 
-  body-parser@1.20.8:
-    resolution: {integrity: sha512-JNcyFQ64OiijEkPzUBTCe+hyPXUD/3LEldGQ6iF5LR1w00mx9o7xtDWHXBY2iItjdCFGoilOLNQbH943ut7pHA==}
+  body-parser@1.20.9:
+    resolution: {integrity: sha512-FISIQxV5u91Y9gvuFq3q/tA/qTqLJn3AhRcEvyozyhJTh5OBFFtv827AdHU7Rbyct4r+Ba1/99oFa1Y3yuFsdw==}
     engines: {node: '>= 0.8', npm: 1.2.8000 || >= 1.4.16}
 
   bowser@2.14.1:
@@ -4880,8 +4884,8 @@ packages:
     resolution: {integrity: sha512-TtpcNJ3XAzx3Gq8sWRzJaVajRs0uVxA2YAkdb1jm2YkPz4G6egUFAyA3n5vtEIZefPk5Wa4UXbKuS5fKkJWdgA==}
     engines: {node: '>=10'}
 
-  eslint-config-next@16.4.0:
-    resolution: {integrity: sha512-2RHLYswzc+hNRktWAjIL6XAvwb1cKcjLawJ5KWywAxn/JivNHtG42ZigL1yobVXDqsimuuL2F9jcEcnHFzbppQ==}
+  eslint-config-next@16.4.6:
+    resolution: {integrity: sha512-IBGGrVf9E6pL0NGL0hmeicVGeSyv1VEzIWq6IecDqkw+YFByhEtDJS9u1r6s6a1VxK6rssh69KyNFQUgfaacqw==}
     peerDependencies:
       eslint: '>=9.0.0'
       typescript: '>=3.3.1'
@@ -5123,8 +5127,8 @@ packages:
   fn.name@1.1.0:
     resolution: {integrity: sha512-GRnmB5gPyJpAhTQdSZTSp9uaPSvl09KoYcMQtsB9rQoOmzs9dH6ffeccH+Z+cv6P68Hu5bC6JjRh4Ah/mHSNRw==}
 
-  follow-redirects@1.16.1:
-    resolution: {integrity: sha512-FNvFGzoMLWmE6Yj9spb/zjd7yiNCHiAW9/Tg9CXrQ8wuu32HtlJOwWO11OJafl5FfY3DxTdQ0vj42zU1kvv5jg==}
+  follow-redirects@1.16.3:
+    resolution: {integrity: sha512-toOSoqN6d51Wjf1aOFJYcoVv1aND9rj/CwjLU0Vz40oDuSpWDayCeKe4JpL5NL0WdFvoOOCI3BRo69HahjbR1A==}
     engines: {node: '>=4.0'}
     peerDependencies:
       debug: '*'
@@ -6088,9 +6092,6 @@ packages:
   lodash.once@4.1.1:
     resolution: {integrity: sha512-Sb487aTOCr9drQVL8pIxOzVhafOjZN9UU54hiN8PU3uAiSV7lx1yYNpbNmex2PK6dSJoNTSJUUswT651yww3Mg==}
 
-  lodash@4.17.23:
-    resolution: {integrity: sha512-LgVTMpQtIopCi79SJeDiP0TfWi5CNEc/L/aRdTh3yIvmZXTnheWpKjSZhnvMl8iXbC1tFg9gdHHDMLoV7CnG+w==}
-
   lodash@4.18.1:
     resolution: {integrity: sha512-dMInicTPVE8d1e5otfwmmjlxkZoUpiVLwyeTdUsi/Caj/gfzzblBcCE5sRHV/AsjuCmxWrte2TNGSYuCeCq+0Q==}
 
@@ -6295,8 +6296,8 @@ packages:
   msgpackr@1.12.1:
     resolution: {integrity: sha512-4EUH9tQHnMmEgzW/MdAP0KIfa1T9AF+htl0ffe2n5vb2EKn9y2co8ccpgWko6S52Jy1PQZKwRnx5/KkYjtd9MQ==}
 
-  multer@2.4.0:
-    resolution: {integrity: sha512-7dqa0ZcFfzbefdTuIkzOSMvZWC0J7FLqBOjJUZvDCXShIURWKxAyTT1wHhnE5q19c7jOJf43IYYKjBmZVZmvhg==}
+  multer@2.5.0:
+    resolution: {integrity: sha512-BsqOzYGVq49JcW2IzoSAxeKYRevb+dGGPPWleOR8Lrlk4igwxu1/9pwSXlByhCb7MVZDrNJFC0IBP5/O5nLYRw==}
     engines: {node: '>= 10.16.0'}
 
   mute-stream@0.0.8:
@@ -6357,8 +6358,8 @@ packages:
       '@types/react':
         optional: true
 
-  next@16.4.0:
-    resolution: {integrity: sha512-N2C+9q89Z/oLrsepSRS4jRMtwmUZAoZuAHU0e9T6+sAB5DdhADmrnOW+zjYijlrYFmVfmQhGVGy9eMFoB7UgKg==}
+  next@16.4.6:
+    resolution: {integrity: sha512-QZJiYhaZLJMo2KpkQGQIwvmd79WVsAWeYIU554a8d7zArS3si/IRy3lBNV/rtYhE70oLwdLYhPAXLPx8HwcwtA==}
     engines: {node: '>=20.9.0'}
     hasBin: true
     peerDependencies:
@@ -7880,19 +7881,16 @@ packages:
     resolution: {integrity: sha512-Q6/nZLe6jxuU80qb/4uJ4t5v2VEZ44lzQjPDhYJNztRQ4wyWc6VF3D3Kb/fAuPetZQnhS3hnajCf9CsWesghLQ==}
     engines: {node: '>=18.0.0'}
     peerDependencies:
-      zod: ^3.25.0 || ^4.0.0
+      zod: 4.6.7
 
   zod-validation-error@5.0.0:
     resolution: {integrity: sha512-hmk+pkyKq7Q71PiWVSDUc3VfpzpvcRHZ3QPw9yEMVvmtCekaMeOHnbr3WbxfrgEnQTv6haGP4cmv0Ojmihzsxw==}
     engines: {node: '>=18.0.0'}
     peerDependencies:
-      zod: ^3.25.0 || ^4.0.0
+      zod: 4.6.7
 
-  zod@4.2.0:
-    resolution: {integrity: sha512-Bd5fw9wlIhtqCCxotZgdTOMwGm1a0u75wARVEY9HMs1X17trvA/lMi4+MGK5EUfYkXVTbX8UDiDKW4OgzHVUZw==}
-
-  zod@4.6.5:
-    resolution: {integrity: sha512-v5l/aFXZQeai4awLbOpSoHecE9UiMrnfx75tEXLjNonXVARxQ5mOeipTjROUchszUNCqnE+hqAMujRsRHsut2Q==}
+  zod@4.6.7:
+    resolution: {integrity: sha512-g8W2D2kU6a8untc053fX1uVBKzM7yqAxW/3zwk83+6RyF2+SKOuV+c0wBDhUwzV1PaGapmZH+rmcUzPf+3CGwg==}
 
 snapshots:
 
@@ -8644,7 +8642,7 @@ snapshots:
       common-tags: 1.8.2
       graphql: 16.14.2
       import-from: 4.0.0
-      lodash: 4.17.23
+      lodash: 4.18.1
       tslib: 2.6.3
 
   '@graphql-codegen/schema-ast@4.1.0(graphql@16.14.2)':
@@ -8740,14 +8738,14 @@ snapshots:
       react-dom: 18.3.1(react@18.3.1)
       react-hook-form: 7.83.0(react@18.3.1)
 
-  '@hookform/resolvers@5.5.7(@sinclair/typebox@0.34.52)(ajv@8.13.0)(react-hook-form@7.83.0(react@18.3.1))(zod@4.2.0)':
+  '@hookform/resolvers@5.5.7(@sinclair/typebox@0.34.52)(ajv@8.13.0)(react-hook-form@7.83.0(react@18.3.1))(zod@4.6.7)':
     dependencies:
       '@standard-schema/utils': 0.3.0
       react-hook-form: 7.83.0(react@18.3.1)
     optionalDependencies:
       '@sinclair/typebox': 0.34.52
       ajv: 8.13.0
-      zod: 4.2.0
+      zod: 4.6.7
 
   '@humanfs/core@0.19.2':
     dependencies:
@@ -9242,7 +9240,7 @@ snapshots:
   '@medusajs/admin-sdk@2.21.2':
     dependencies:
       '@medusajs/admin-shared': 2.21.2
-      zod: 4.2.0
+      zod: 4.6.7
 
   '@medusajs/admin-shared@2.21.2': {}
 
@@ -9261,48 +9259,48 @@ snapshots:
       - picomatch
       - supports-color
 
-  '@medusajs/analytics-local@2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5))':
+  '@medusajs/analytics-local@2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7))':
     dependencies:
-      '@medusajs/framework': 2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5)
+      '@medusajs/framework': 2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7)
 
-  '@medusajs/analytics-posthog@2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5))(posthog-node@5.55.1(rxjs@7.8.2))':
+  '@medusajs/analytics-posthog@2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7))(posthog-node@5.55.1(rxjs@7.8.2))':
     dependencies:
-      '@medusajs/framework': 2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5)
+      '@medusajs/framework': 2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7)
       posthog-node: 5.55.1(rxjs@7.8.2)
 
-  '@medusajs/analytics@2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5))':
+  '@medusajs/analytics@2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7))':
     dependencies:
-      '@medusajs/framework': 2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5)
+      '@medusajs/framework': 2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7)
 
-  '@medusajs/api-key@2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5))':
+  '@medusajs/api-key@2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7))':
     dependencies:
-      '@medusajs/framework': 2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5)
+      '@medusajs/framework': 2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7)
 
-  '@medusajs/auth-emailpass@2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5))':
+  '@medusajs/auth-emailpass@2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7))':
     dependencies:
-      '@medusajs/framework': 2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5)
+      '@medusajs/framework': 2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7)
       scrypt-kdf: 2.0.1
 
-  '@medusajs/auth-github@2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5))':
+  '@medusajs/auth-github@2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7))':
     dependencies:
-      '@medusajs/framework': 2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5)
+      '@medusajs/framework': 2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7)
 
-  '@medusajs/auth-google@2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5))':
+  '@medusajs/auth-google@2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7))':
     dependencies:
-      '@medusajs/framework': 2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5)
+      '@medusajs/framework': 2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7)
       jsonwebtoken: 9.0.3
       jwks-rsa: 3.2.2
     transitivePeerDependencies:
       - supports-color
 
-  '@medusajs/auth-oidc@2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5))':
+  '@medusajs/auth-oidc@2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7))':
     dependencies:
-      '@medusajs/framework': 2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5)
+      '@medusajs/framework': 2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7)
       openid-client: 5.7.1
 
-  '@medusajs/auth@2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5))':
+  '@medusajs/auth@2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7))':
     dependencies:
-      '@medusajs/framework': 2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5)
+      '@medusajs/framework': 2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7)
       '@otplib/core': 13.5.0
       '@otplib/plugin-crypto-node': 13.5.0
       '@otplib/totp': 13.5.0
@@ -9313,36 +9311,36 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@medusajs/cache-inmemory@2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5))':
+  '@medusajs/cache-inmemory@2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7))':
     dependencies:
-      '@medusajs/framework': 2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5)
+      '@medusajs/framework': 2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7)
 
-  '@medusajs/cache-redis@2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5))':
+  '@medusajs/cache-redis@2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7))':
     dependencies:
-      '@medusajs/framework': 2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5)
+      '@medusajs/framework': 2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7)
       ioredis: 5.11.1
     transitivePeerDependencies:
       - supports-color
 
-  '@medusajs/caching-redis@2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5))':
+  '@medusajs/caching-redis@2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7))':
     dependencies:
-      '@medusajs/framework': 2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5)
+      '@medusajs/framework': 2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7)
       ioredis: 5.11.1
       xxhash-wasm: 1.1.0
     transitivePeerDependencies:
       - supports-color
 
-  '@medusajs/caching@2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5))(awilix@8.0.1)':
+  '@medusajs/caching@2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7))(awilix@8.0.1)':
     dependencies:
-      '@medusajs/framework': 2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5)
+      '@medusajs/framework': 2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7)
       awilix: 8.0.1
       fast-json-stable-stringify: 2.1.0
       node-cache: 5.1.2
       xxhash-wasm: 1.1.0
 
-  '@medusajs/cart@2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5))':
+  '@medusajs/cart@2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7))':
     dependencies:
-      '@medusajs/framework': 2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5)
+      '@medusajs/framework': 2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7)
 
   '@medusajs/cli@2.21.2(@types/node@22.20.5)':
     dependencies:
@@ -9383,20 +9381,20 @@ snapshots:
       - supports-color
       - tedious
 
-  '@medusajs/core-flows@2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5))':
+  '@medusajs/core-flows@2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7))':
     dependencies:
-      '@medusajs/framework': 2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5)
+      '@medusajs/framework': 2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7)
       csv-parse: 7.0.3
       deeks: 3.2.1
       json-2-csv: 5.6.0
 
-  '@medusajs/currency@2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5))':
+  '@medusajs/currency@2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7))':
     dependencies:
-      '@medusajs/framework': 2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5)
+      '@medusajs/framework': 2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7)
 
-  '@medusajs/customer@2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5))':
+  '@medusajs/customer@2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7))':
     dependencies:
-      '@medusajs/framework': 2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5)
+      '@medusajs/framework': 2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7)
 
   '@medusajs/dashboard@2.21.2(@sinclair/typebox@0.34.52)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(ajv@8.13.0)(typescript@5.9.3)':
     dependencies:
@@ -9406,7 +9404,7 @@ snapshots:
       '@dnd-kit/sortable': 8.0.0(@dnd-kit/core@6.3.1(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(react@18.3.1)
       '@dnd-kit/utilities': 3.2.2(react@18.3.1)
       '@hookform/error-message': 2.0.1(react-dom@18.3.1(react@18.3.1))(react-hook-form@7.83.0(react@18.3.1))(react@18.3.1)
-      '@hookform/resolvers': 5.5.7(@sinclair/typebox@0.34.52)(ajv@8.13.0)(react-hook-form@7.83.0(react@18.3.1))(zod@4.2.0)
+      '@hookform/resolvers': 5.5.7(@sinclair/typebox@0.34.52)(ajv@8.13.0)(react-hook-form@7.83.0(react@18.3.1))(zod@4.6.7)
       '@medusajs/admin-shared': 2.21.2
       '@medusajs/icons': 2.21.2(react@18.3.1)
       '@medusajs/js-sdk': 2.21.2
@@ -9439,7 +9437,7 @@ snapshots:
       react-i18next: 13.5.0(i18next@23.7.11)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       react-jwt: 1.3.0(react@18.3.1)
       react-router-dom: 7.18.2(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
-      zod: 4.2.0
+      zod: 4.6.7
     transitivePeerDependencies:
       - '@emotion/is-prop-valid'
       - '@sinclair/typebox'
@@ -9484,7 +9482,7 @@ snapshots:
       '@opentelemetry/sdk-trace-node': 2.12.0(@opentelemetry/api@1.9.1)
       awilix: 8.0.1
       pg: 8.23.1
-      zod: 4.2.0
+      zod: 4.6.7
     transitivePeerDependencies:
       - '@types/node'
       - better-sqlite3
@@ -9498,12 +9496,12 @@ snapshots:
       - supports-color
       - tedious
 
-  '@medusajs/draft-order@2.21.2(@medusajs/admin-sdk@2.21.2)(@medusajs/cli@2.21.2(@types/node@22.20.5))(@medusajs/dashboard@2.21.2(@sinclair/typebox@0.34.52)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(ajv@8.13.0)(typescript@5.9.3))(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5))(@medusajs/icons@2.21.2(react@18.3.1))(@medusajs/test-utils@2.21.2)(@medusajs/ui@4.2.6(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(typescript@5.9.3))(@sinclair/typebox@0.34.52)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(ajv@8.13.0)(react-dom@18.3.1(react@18.3.1))(react-router-dom@7.18.2(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(react@18.3.1)':
+  '@medusajs/draft-order@2.21.2(@medusajs/admin-sdk@2.21.2)(@medusajs/cli@2.21.2(@types/node@22.20.5))(@medusajs/dashboard@2.21.2(@sinclair/typebox@0.34.52)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(ajv@8.13.0)(typescript@5.9.3))(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7))(@medusajs/icons@2.21.2(react@18.3.1))(@medusajs/test-utils@2.21.2)(@medusajs/ui@4.2.6(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(typescript@5.9.3))(@sinclair/typebox@0.34.52)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(ajv@8.13.0)(react-dom@18.3.1(react@18.3.1))(react-router-dom@7.18.2(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(react@18.3.1)':
     dependencies:
       '@ariakit/react': 0.4.41(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       '@babel/runtime': 7.29.10
-      '@hookform/resolvers': 5.5.7(@sinclair/typebox@0.34.52)(ajv@8.13.0)(react-hook-form@7.83.0(react@18.3.1))(zod@4.2.0)
-      '@medusajs/framework': 2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5)
+      '@hookform/resolvers': 5.5.7(@sinclair/typebox@0.34.52)(ajv@8.13.0)(react-hook-form@7.83.0(react@18.3.1))(zod@4.6.7)
+      '@medusajs/framework': 2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7)
       '@medusajs/js-sdk': 2.21.2
       '@tanstack/react-query': 5.64.2(react@18.3.1)
       '@uiw/react-json-view': 2.0.0-alpha.44(@babel/runtime@7.29.10)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
@@ -9513,13 +9511,13 @@ snapshots:
       match-sorter: 6.3.4
       radix-ui: 1.1.2(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       react-hook-form: 7.83.0(react@18.3.1)
-      zod: 4.2.0
+      zod: 4.6.7
     optionalDependencies:
       '@medusajs/admin-sdk': 2.21.2
       '@medusajs/cli': 2.21.2(@types/node@22.20.5)
       '@medusajs/dashboard': 2.21.2(@sinclair/typebox@0.34.52)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(ajv@8.13.0)(typescript@5.9.3)
       '@medusajs/icons': 2.21.2(react@18.3.1)
-      '@medusajs/test-utils': 2.21.2(@medusajs/core-flows@2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5)))(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5))(@medusajs/medusa@2.21.2)
+      '@medusajs/test-utils': 2.21.2(@medusajs/core-flows@2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7)))(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7))(@medusajs/medusa@2.21.2)
       '@medusajs/ui': 4.2.6(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(typescript@5.9.3)
       react: 18.3.1
       react-dom: 18.3.1(react@18.3.1)
@@ -9551,35 +9549,35 @@ snapshots:
       - vest
       - yup
 
-  '@medusajs/event-bus-local@2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5))':
+  '@medusajs/event-bus-local@2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7))':
     dependencies:
-      '@medusajs/framework': 2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5)
+      '@medusajs/framework': 2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7)
 
-  '@medusajs/event-bus-redis@2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5))':
+  '@medusajs/event-bus-redis@2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7))':
     dependencies:
-      '@medusajs/framework': 2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5)
+      '@medusajs/framework': 2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7)
       bullmq: 5.13.0
       ioredis: 5.11.1
     transitivePeerDependencies:
       - supports-color
 
-  '@medusajs/file-local@2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5))':
+  '@medusajs/file-local@2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7))':
     dependencies:
-      '@medusajs/framework': 2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5)
+      '@medusajs/framework': 2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7)
 
-  '@medusajs/file-s3@2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5))':
+  '@medusajs/file-s3@2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7))':
     dependencies:
       '@aws-sdk/client-s3': 3.1149.0
       '@aws-sdk/lib-storage': 3.1149.0(@aws-sdk/client-s3@3.1149.0)
       '@aws-sdk/s3-request-presigner': 3.1149.0
-      '@medusajs/framework': 2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5)
+      '@medusajs/framework': 2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7)
       ulid: 2.4.0
 
-  '@medusajs/file@2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5))':
+  '@medusajs/file@2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7))':
     dependencies:
-      '@medusajs/framework': 2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5)
+      '@medusajs/framework': 2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7)
 
-  '@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5)':
+  '@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7)':
     dependencies:
       '@aws-sdk/client-dynamodb': 3.1149.0
       '@jercle/yargonaut': 1.1.5
@@ -9607,7 +9605,7 @@ snapshots:
       morgan: 1.12.1
       path-to-regexp: 8.4.2
       tsconfig-paths: 4.2.0
-      zod-validation-error: 5.0.0(zod@4.6.5)
+      zod-validation-error: 5.0.0(zod@4.6.7)
     optionalDependencies:
       ioredis: 5.11.1
     transitivePeerDependencies:
@@ -9626,111 +9624,111 @@ snapshots:
       - vite
       - zod
 
-  '@medusajs/fulfillment-manual@2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5))':
+  '@medusajs/fulfillment-manual@2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7))':
     dependencies:
-      '@medusajs/framework': 2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5)
+      '@medusajs/framework': 2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7)
 
-  '@medusajs/fulfillment@2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5))':
+  '@medusajs/fulfillment@2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7))':
     dependencies:
-      '@medusajs/framework': 2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5)
+      '@medusajs/framework': 2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7)
 
   '@medusajs/icons@2.21.2(react@18.3.1)':
     dependencies:
       react: 18.3.1
 
-  '@medusajs/index@2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5))':
+  '@medusajs/index@2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7))':
     dependencies:
-      '@medusajs/framework': 2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5)
+      '@medusajs/framework': 2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7)
 
-  '@medusajs/inventory@2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5))':
+  '@medusajs/inventory@2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7))':
     dependencies:
-      '@medusajs/framework': 2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5)
+      '@medusajs/framework': 2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7)
 
   '@medusajs/js-sdk@2.21.2':
     dependencies:
       fetch-event-stream: 0.1.6
       qs: 6.16.0
 
-  '@medusajs/link-modules@2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5))':
+  '@medusajs/link-modules@2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7))':
     dependencies:
-      '@medusajs/framework': 2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5)
+      '@medusajs/framework': 2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7)
 
-  '@medusajs/locking-postgres@2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5))':
+  '@medusajs/locking-postgres@2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7))':
     dependencies:
-      '@medusajs/framework': 2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5)
+      '@medusajs/framework': 2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7)
 
-  '@medusajs/locking-redis@2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5))':
+  '@medusajs/locking-redis@2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7))':
     dependencies:
-      '@medusajs/framework': 2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5)
+      '@medusajs/framework': 2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7)
       ioredis: 5.11.1
     transitivePeerDependencies:
       - supports-color
 
-  '@medusajs/locking@2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5))':
+  '@medusajs/locking@2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7))':
     dependencies:
-      '@medusajs/framework': 2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5)
+      '@medusajs/framework': 2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7)
 
-  '@medusajs/medusa@2.21.2(641e321a8e4875aa3d627859f6b12d27)':
+  '@medusajs/medusa@2.21.2(a4aa02bffc9a199302a82298c3c0b494)':
     dependencies:
       '@inquirer/checkbox': 2.5.0
       '@inquirer/confirm': 2.0.17
       '@inquirer/input': 2.3.0
       '@medusajs/admin-bundler': 2.21.2(@sinclair/typebox@0.34.52)(@types/node@22.20.5)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(ajv@8.13.0)(jiti@1.21.7)(lightningcss@1.32.0)(picomatch@4.0.7)(typescript@5.9.3)(yaml@2.9.1)
-      '@medusajs/analytics': 2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5))
-      '@medusajs/analytics-local': 2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5))
-      '@medusajs/analytics-posthog': 2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5))(posthog-node@5.55.1(rxjs@7.8.2))
-      '@medusajs/api-key': 2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5))
-      '@medusajs/auth': 2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5))
-      '@medusajs/auth-emailpass': 2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5))
-      '@medusajs/auth-github': 2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5))
-      '@medusajs/auth-google': 2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5))
-      '@medusajs/auth-oidc': 2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5))
-      '@medusajs/cache-inmemory': 2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5))
-      '@medusajs/cache-redis': 2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5))
-      '@medusajs/caching': 2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5))(awilix@8.0.1)
-      '@medusajs/caching-redis': 2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5))
-      '@medusajs/cart': 2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5))
-      '@medusajs/core-flows': 2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5))
-      '@medusajs/currency': 2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5))
-      '@medusajs/customer': 2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5))
-      '@medusajs/draft-order': 2.21.2(@medusajs/admin-sdk@2.21.2)(@medusajs/cli@2.21.2(@types/node@22.20.5))(@medusajs/dashboard@2.21.2(@sinclair/typebox@0.34.52)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(ajv@8.13.0)(typescript@5.9.3))(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5))(@medusajs/icons@2.21.2(react@18.3.1))(@medusajs/test-utils@2.21.2)(@medusajs/ui@4.2.6(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(typescript@5.9.3))(@sinclair/typebox@0.34.52)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(ajv@8.13.0)(react-dom@18.3.1(react@18.3.1))(react-router-dom@7.18.2(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(react@18.3.1)
-      '@medusajs/event-bus-local': 2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5))
-      '@medusajs/event-bus-redis': 2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5))
-      '@medusajs/file': 2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5))
-      '@medusajs/file-local': 2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5))
-      '@medusajs/file-s3': 2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5))
-      '@medusajs/framework': 2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5)
-      '@medusajs/fulfillment': 2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5))
-      '@medusajs/fulfillment-manual': 2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5))
-      '@medusajs/index': 2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5))
-      '@medusajs/inventory': 2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5))
-      '@medusajs/link-modules': 2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5))
-      '@medusajs/locking': 2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5))
-      '@medusajs/locking-postgres': 2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5))
-      '@medusajs/locking-redis': 2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5))
-      '@medusajs/notification': 2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5))
-      '@medusajs/notification-local': 2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5))
-      '@medusajs/notification-sendgrid': 2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5))
-      '@medusajs/order': 2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5))
-      '@medusajs/payment': 2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5))(@types/node@22.20.5)
-      '@medusajs/payment-stripe': 2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5))
-      '@medusajs/pricing': 2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5))
-      '@medusajs/product': 2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5))
-      '@medusajs/promotion': 2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5))
-      '@medusajs/rbac': 2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5))
-      '@medusajs/region': 2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5))
-      '@medusajs/sales-channel': 2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5))
-      '@medusajs/search': 2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5))
-      '@medusajs/search-postgres': 2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5))
-      '@medusajs/settings': 2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5))
-      '@medusajs/stock-location': 2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5))
-      '@medusajs/store': 2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5))
-      '@medusajs/tax': 2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5))
+      '@medusajs/analytics': 2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7))
+      '@medusajs/analytics-local': 2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7))
+      '@medusajs/analytics-posthog': 2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7))(posthog-node@5.55.1(rxjs@7.8.2))
+      '@medusajs/api-key': 2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7))
+      '@medusajs/auth': 2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7))
+      '@medusajs/auth-emailpass': 2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7))
+      '@medusajs/auth-github': 2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7))
+      '@medusajs/auth-google': 2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7))
+      '@medusajs/auth-oidc': 2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7))
+      '@medusajs/cache-inmemory': 2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7))
+      '@medusajs/cache-redis': 2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7))
+      '@medusajs/caching': 2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7))(awilix@8.0.1)
+      '@medusajs/caching-redis': 2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7))
+      '@medusajs/cart': 2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7))
+      '@medusajs/core-flows': 2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7))
+      '@medusajs/currency': 2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7))
+      '@medusajs/customer': 2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7))
+      '@medusajs/draft-order': 2.21.2(@medusajs/admin-sdk@2.21.2)(@medusajs/cli@2.21.2(@types/node@22.20.5))(@medusajs/dashboard@2.21.2(@sinclair/typebox@0.34.52)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(ajv@8.13.0)(typescript@5.9.3))(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7))(@medusajs/icons@2.21.2(react@18.3.1))(@medusajs/test-utils@2.21.2)(@medusajs/ui@4.2.6(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(typescript@5.9.3))(@sinclair/typebox@0.34.52)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(ajv@8.13.0)(react-dom@18.3.1(react@18.3.1))(react-router-dom@7.18.2(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(react@18.3.1)
+      '@medusajs/event-bus-local': 2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7))
+      '@medusajs/event-bus-redis': 2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7))
+      '@medusajs/file': 2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7))
+      '@medusajs/file-local': 2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7))
+      '@medusajs/file-s3': 2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7))
+      '@medusajs/framework': 2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7)
+      '@medusajs/fulfillment': 2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7))
+      '@medusajs/fulfillment-manual': 2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7))
+      '@medusajs/index': 2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7))
+      '@medusajs/inventory': 2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7))
+      '@medusajs/link-modules': 2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7))
+      '@medusajs/locking': 2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7))
+      '@medusajs/locking-postgres': 2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7))
+      '@medusajs/locking-redis': 2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7))
+      '@medusajs/notification': 2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7))
+      '@medusajs/notification-local': 2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7))
+      '@medusajs/notification-sendgrid': 2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7))
+      '@medusajs/order': 2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7))
+      '@medusajs/payment': 2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7))(@types/node@22.20.5)
+      '@medusajs/payment-stripe': 2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7))
+      '@medusajs/pricing': 2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7))
+      '@medusajs/product': 2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7))
+      '@medusajs/promotion': 2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7))
+      '@medusajs/rbac': 2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7))
+      '@medusajs/region': 2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7))
+      '@medusajs/sales-channel': 2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7))
+      '@medusajs/search': 2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7))
+      '@medusajs/search-postgres': 2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7))
+      '@medusajs/settings': 2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7))
+      '@medusajs/stock-location': 2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7))
+      '@medusajs/store': 2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7))
+      '@medusajs/tax': 2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7))
       '@medusajs/telemetry': 2.21.2
-      '@medusajs/translation': 2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5))
-      '@medusajs/user': 2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5))
-      '@medusajs/workflow-engine-inmemory': 2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5))
-      '@medusajs/workflow-engine-redis': 2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5))
+      '@medusajs/translation': 2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7))
+      '@medusajs/user': 2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7))
+      '@medusajs/workflow-engine-inmemory': 2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7))
+      '@medusajs/workflow-engine-redis': 2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7))
       boxen: 5.1.2
       chalk: 4.1.2
       chokidar: 4.0.3
@@ -9738,7 +9736,7 @@ snapshots:
       express: 4.22.3
       fs-exists-cached: 1.0.0
       jsonwebtoken: 9.0.3
-      multer: 2.4.0
+      multer: 2.5.0
       node-schedule: 2.1.1
       qs: 6.16.0
       request-ip: 3.3.0
@@ -9820,21 +9818,21 @@ snapshots:
       - supports-color
       - tedious
 
-  '@medusajs/notification-local@2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5))':
+  '@medusajs/notification-local@2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7))':
     dependencies:
-      '@medusajs/framework': 2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5)
+      '@medusajs/framework': 2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7)
 
-  '@medusajs/notification-sendgrid@2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5))':
+  '@medusajs/notification-sendgrid@2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7))':
     dependencies:
-      '@medusajs/framework': 2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5)
+      '@medusajs/framework': 2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7)
       '@sendgrid/mail': 8.1.6
     transitivePeerDependencies:
       - debug
       - supports-color
 
-  '@medusajs/notification@2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5))':
+  '@medusajs/notification@2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7))':
     dependencies:
-      '@medusajs/framework': 2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5)
+      '@medusajs/framework': 2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7)
 
   '@medusajs/orchestration@2.21.2(@types/node@22.20.5)(express@4.22.3)':
     dependencies:
@@ -9855,33 +9853,33 @@ snapshots:
       - supports-color
       - tedious
 
-  '@medusajs/order@2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5))':
+  '@medusajs/order@2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7))':
     dependencies:
-      '@medusajs/framework': 2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5)
+      '@medusajs/framework': 2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7)
 
-  '@medusajs/payment-stripe@2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5))':
+  '@medusajs/payment-stripe@2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7))':
     dependencies:
-      '@medusajs/framework': 2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5)
+      '@medusajs/framework': 2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7)
       stripe: 15.12.0
 
-  '@medusajs/payment@2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5))(@types/node@22.20.5)':
+  '@medusajs/payment@2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7))(@types/node@22.20.5)':
     dependencies:
-      '@medusajs/framework': 2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5)
+      '@medusajs/framework': 2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7)
       stripe: 19.1.0(@types/node@22.20.5)
     transitivePeerDependencies:
       - '@types/node'
 
-  '@medusajs/pricing@2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5))':
+  '@medusajs/pricing@2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7))':
     dependencies:
-      '@medusajs/framework': 2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5)
+      '@medusajs/framework': 2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7)
 
-  '@medusajs/product@2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5))':
+  '@medusajs/product@2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7))':
     dependencies:
-      '@medusajs/framework': 2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5)
+      '@medusajs/framework': 2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7)
 
-  '@medusajs/promotion@2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5))':
+  '@medusajs/promotion@2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7))':
     dependencies:
-      '@medusajs/framework': 2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5)
+      '@medusajs/framework': 2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7)
 
   '@medusajs/query@2.21.2(@types/node@22.20.5)(express@4.22.3)':
     dependencies:
@@ -9901,41 +9899,41 @@ snapshots:
       - supports-color
       - tedious
 
-  '@medusajs/rbac@2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5))':
+  '@medusajs/rbac@2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7))':
     dependencies:
-      '@medusajs/framework': 2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5)
+      '@medusajs/framework': 2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7)
 
-  '@medusajs/region@2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5))':
+  '@medusajs/region@2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7))':
     dependencies:
-      '@medusajs/framework': 2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5)
+      '@medusajs/framework': 2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7)
 
-  '@medusajs/sales-channel@2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5))':
+  '@medusajs/sales-channel@2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7))':
     dependencies:
-      '@medusajs/framework': 2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5)
+      '@medusajs/framework': 2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7)
 
-  '@medusajs/search-postgres@2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5))':
+  '@medusajs/search-postgres@2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7))':
     dependencies:
-      '@medusajs/framework': 2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5)
+      '@medusajs/framework': 2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7)
 
-  '@medusajs/search@2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5))':
+  '@medusajs/search@2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7))':
     dependencies:
-      '@medusajs/framework': 2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5)
+      '@medusajs/framework': 2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7)
 
-  '@medusajs/settings@2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5))':
+  '@medusajs/settings@2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7))':
     dependencies:
-      '@medusajs/framework': 2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5)
+      '@medusajs/framework': 2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7)
 
-  '@medusajs/stock-location@2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5))':
+  '@medusajs/stock-location@2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7))':
     dependencies:
-      '@medusajs/framework': 2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5)
+      '@medusajs/framework': 2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7)
 
-  '@medusajs/store@2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5))':
+  '@medusajs/store@2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7))':
     dependencies:
-      '@medusajs/framework': 2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5)
+      '@medusajs/framework': 2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7)
 
-  '@medusajs/tax@2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5))':
+  '@medusajs/tax@2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7))':
     dependencies:
-      '@medusajs/framework': 2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5)
+      '@medusajs/framework': 2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7)
 
   '@medusajs/telemetry@2.21.2':
     dependencies:
@@ -9952,24 +9950,24 @@ snapshots:
       - debug
       - supports-color
 
-  '@medusajs/test-utils@2.21.2(@medusajs/core-flows@2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5)))(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5))(@medusajs/medusa@2.21.2)':
+  '@medusajs/test-utils@2.21.2(@medusajs/core-flows@2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7)))(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7))(@medusajs/medusa@2.21.2)':
     dependencies:
-      '@medusajs/framework': 2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5)
+      '@medusajs/framework': 2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7)
       '@types/express': 4.17.25
       axios: 1.20.0
       express: 4.22.3
       get-port: 5.1.1
       ulid: 2.4.0
     optionalDependencies:
-      '@medusajs/core-flows': 2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5))
-      '@medusajs/medusa': 2.21.2(641e321a8e4875aa3d627859f6b12d27)
+      '@medusajs/core-flows': 2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7))
+      '@medusajs/medusa': 2.21.2(a4aa02bffc9a199302a82298c3c0b494)
     transitivePeerDependencies:
       - debug
       - supports-color
 
-  '@medusajs/translation@2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5))':
+  '@medusajs/translation@2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7))':
     dependencies:
-      '@medusajs/framework': 2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5)
+      '@medusajs/framework': 2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7)
 
   '@medusajs/types@2.21.2(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))':
     dependencies:
@@ -10006,9 +10004,9 @@ snapshots:
       - '@types/react-dom'
       - typescript
 
-  '@medusajs/user@2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5))':
+  '@medusajs/user@2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7))':
     dependencies:
-      '@medusajs/framework': 2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5)
+      '@medusajs/framework': 2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7)
       jsonwebtoken: 9.0.3
 
   '@medusajs/utils@2.21.2(@types/node@22.20.5)(express@4.22.3)':
@@ -10041,15 +10039,15 @@ snapshots:
       - supports-color
       - tedious
 
-  '@medusajs/workflow-engine-inmemory@2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5))':
+  '@medusajs/workflow-engine-inmemory@2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7))':
     dependencies:
-      '@medusajs/framework': 2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5)
+      '@medusajs/framework': 2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7)
       cron-parser: 4.9.0
       ulid: 2.4.0
 
-  '@medusajs/workflow-engine-redis@2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5))':
+  '@medusajs/workflow-engine-redis@2.21.2(@medusajs/framework@2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7))':
     dependencies:
-      '@medusajs/framework': 2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.5)
+      '@medusajs/framework': 2.21.2(@medusajs/cli@2.21.2(@types/node@22.20.5))(@types/node@22.20.5)(ioredis@5.11.1)(vite@7.3.7(@types/node@22.20.5)(jiti@1.21.7)(lightningcss@1.32.0)(yaml@2.9.1))(zod@4.6.7)
       bullmq: 5.13.0
       ioredis: 5.11.1
       ulid: 2.4.0
@@ -10208,37 +10206,37 @@ snapshots:
       '@tybys/wasm-util': 0.10.4
     optional: true
 
-  '@next/env@16.4.0': {}
+  '@next/env@16.4.6': {}
 
-  '@next/eslint-plugin-next@16.4.0(eslint@9.39.5(jiti@2.7.0))':
+  '@next/eslint-plugin-next@16.4.6(eslint@9.39.5(jiti@2.7.0))':
     dependencies:
       '@eslint-community/eslint-utils': 4.9.1(eslint@9.39.5(jiti@2.7.0))
       fast-glob: 3.3.1
     transitivePeerDependencies:
       - eslint
 
-  '@next/swc-darwin-arm64@16.4.0':
+  '@next/swc-darwin-arm64@16.4.6':
     optional: true
 
-  '@next/swc-darwin-x64@16.4.0':
+  '@next/swc-darwin-x64@16.4.6':
     optional: true
 
-  '@next/swc-linux-arm64-gnu@16.4.0':
+  '@next/swc-linux-arm64-gnu@16.4.6':
     optional: true
 
-  '@next/swc-linux-arm64-musl@16.4.0':
+  '@next/swc-linux-arm64-musl@16.4.6':
     optional: true
 
-  '@next/swc-linux-x64-gnu@16.4.0':
+  '@next/swc-linux-x64-gnu@16.4.6':
     optional: true
 
-  '@next/swc-linux-x64-musl@16.4.0':
+  '@next/swc-linux-x64-musl@16.4.6':
     optional: true
 
-  '@next/swc-win32-arm64-msvc@16.4.0':
+  '@next/swc-win32-arm64-msvc@16.4.6':
     optional: true
 
-  '@next/swc-win32-x64-msvc@16.4.0':
+  '@next/swc-win32-x64-msvc@16.4.6':
     optional: true
 
   '@nodelib/fs.scandir@2.1.5':
@@ -12442,7 +12440,7 @@ snapshots:
 
   axios@1.20.0:
     dependencies:
-      follow-redirects: 1.16.1
+      follow-redirects: 1.16.3
       form-data: 4.0.6
       https-proxy-agent: 5.0.1
       proxy-from-env: 2.1.0
@@ -12529,7 +12527,7 @@ snapshots:
       inherits: 2.0.4
       readable-stream: 3.6.2
 
-  body-parser@1.20.8:
+  body-parser@1.20.9:
     dependencies:
       bytes: 3.1.2
       content-type: 1.0.5
@@ -13243,9 +13241,9 @@ snapshots:
 
   escape-string-regexp@4.0.0: {}
 
-  eslint-config-next@16.4.0(@typescript-eslint/parser@8.71.1(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3))(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3):
+  eslint-config-next@16.4.6(@typescript-eslint/parser@8.71.1(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3))(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3):
     dependencies:
-      '@next/eslint-plugin-next': 16.4.0(eslint@9.39.5(jiti@2.7.0))
+      '@next/eslint-plugin-next': 16.4.6(eslint@9.39.5(jiti@2.7.0))
       eslint: 9.39.5(jiti@2.7.0)
       eslint-import-resolver-node: 0.3.10
       eslint-import-resolver-typescript: 3.10.1(eslint-plugin-import@2.32.0)(eslint@9.39.5(jiti@2.7.0))
@@ -13351,8 +13349,8 @@ snapshots:
       '@babel/parser': 7.29.9
       eslint: 9.39.5(jiti@2.7.0)
       hermes-parser: 0.25.1
-      zod: 4.6.5
-      zod-validation-error: 4.0.2(zod@4.6.5)
+      zod: 4.6.7
+      zod-validation-error: 4.0.2(zod@4.6.7)
     transitivePeerDependencies:
       - supports-color
 
@@ -13536,7 +13534,7 @@ snapshots:
     dependencies:
       accepts: 1.3.8
       array-flatten: 1.1.1
-      body-parser: 1.20.8
+      body-parser: 1.20.9
       content-disposition: 0.5.4
       content-type: 1.0.5
       cookie: 0.7.2
@@ -13657,7 +13655,7 @@ snapshots:
 
   fn.name@1.1.0: {}
 
-  follow-redirects@1.16.1: {}
+  follow-redirects@1.16.3: {}
 
   for-each@0.3.5:
     dependencies:
@@ -14806,8 +14804,6 @@ snapshots:
 
   lodash.once@4.1.1: {}
 
-  lodash@4.17.23: {}
-
   lodash@4.18.1: {}
 
   log-symbols@4.1.0:
@@ -14993,7 +14989,7 @@ snapshots:
     optionalDependencies:
       msgpackr-extract: 3.0.4
 
-  multer@2.4.0:
+  multer@2.5.0:
     dependencies:
       append-field: 1.0.0
       busboy: 1.6.0
@@ -15040,7 +15036,7 @@ snapshots:
 
   next-intl-swc-plugin-extractor@4.14.9: {}
 
-  next-intl@4.14.9(@swc/helpers@0.5.23)(@types/react@19.3.0)(next@16.4.0(@opentelemetry/api@1.9.1)(@types/node@22.20.5)(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(react@19.3.0):
+  next-intl@4.14.9(@swc/helpers@0.5.23)(@types/react@19.3.0)(next@16.4.6(@opentelemetry/api@1.9.1)(@types/node@22.20.5)(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(react@19.3.0):
     dependencies:
       '@eloqnt/config': 0.1.1
       '@eloqnt/format-json': 0.1.0
@@ -15050,7 +15046,7 @@ snapshots:
       '@swc/core': 1.16.13(@swc/helpers@0.5.23)
       icu-minify: 4.14.9
       negotiator: 1.1.0
-      next: 16.4.0(@opentelemetry/api@1.9.1)(@types/node@22.20.5)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
+      next: 16.4.6(@opentelemetry/api@1.9.1)(@types/node@22.20.5)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
       next-intl-swc-plugin-extractor: 4.14.9
       react: 19.3.0
       use-intl: 4.14.9(@types/react@19.3.0)(react@19.3.0)
@@ -15059,9 +15055,9 @@ snapshots:
     transitivePeerDependencies:
       - '@swc/helpers'
 
-  next@16.4.0(@opentelemetry/api@1.9.1)(@types/node@22.20.5)(react-dom@19.3.0(react@19.3.0))(react@19.3.0):
+  next@16.4.6(@opentelemetry/api@1.9.1)(@types/node@22.20.5)(react-dom@19.3.0(react@19.3.0))(react@19.3.0):
     dependencies:
-      '@next/env': 16.4.0
+      '@next/env': 16.4.6
       '@swc/helpers': 0.5.23
       baseline-browser-mapping: 2.11.28
       caniuse-lite: 1.0.30001815
@@ -15070,14 +15066,14 @@ snapshots:
       react-dom: 19.3.0(react@19.3.0)
       styled-jsx: 5.1.6(react@19.3.0)
     optionalDependencies:
-      '@next/swc-darwin-arm64': 16.4.0
-      '@next/swc-darwin-x64': 16.4.0
-      '@next/swc-linux-arm64-gnu': 16.4.0
-      '@next/swc-linux-arm64-musl': 16.4.0
-      '@next/swc-linux-x64-gnu': 16.4.0
-      '@next/swc-linux-x64-musl': 16.4.0
-      '@next/swc-win32-arm64-msvc': 16.4.0
-      '@next/swc-win32-x64-msvc': 16.4.0
+      '@next/swc-darwin-arm64': 16.4.6
+      '@next/swc-darwin-x64': 16.4.6
+      '@next/swc-linux-arm64-gnu': 16.4.6
+      '@next/swc-linux-arm64-musl': 16.4.6
+      '@next/swc-linux-x64-gnu': 16.4.6
+      '@next/swc-linux-x64-musl': 16.4.6
+      '@next/swc-win32-arm64-msvc': 16.4.6
+      '@next/swc-win32-x64-msvc': 16.4.6
       '@opentelemetry/api': 1.9.1
       sharp: 0.35.5(@types/node@22.20.5)
     transitivePeerDependencies:
@@ -16762,14 +16758,12 @@ snapshots:
 
   yoctocolors-cjs@2.1.3: {}
 
-  zod-validation-error@4.0.2(zod@4.6.5):
+  zod-validation-error@4.0.2(zod@4.6.7):
     dependencies:
-      zod: 4.6.5
+      zod: 4.6.7
 
-  zod-validation-error@5.0.0(zod@4.6.5):
+  zod-validation-error@5.0.0(zod@4.6.7):
     dependencies:
-      zod: 4.6.5
+      zod: 4.6.7
 
-  zod@4.2.0: {}
-
-  zod@4.6.5: {}
+  zod@4.6.7: {}

@@ -28,7 +28,7 @@ async function attempt(fn: () => Promise<unknown>, values?: Record<string, strin
 
 /** Header Retail / Wholesale switch. An open cart follows the mode's sales channel (prices recompute). */
 export async function setMode(fd: FormData) {
-  ;(await cookies()).set(MODE_COOKIE, str(fd, "mode") === "wholesale" ? "wholesale" : "retail", { sameSite: "lax", path: "/", maxAge: 60 * 60 * 24 * 365 })
+  ;(await cookies()).set(MODE_COOKIE, str(fd, "mode") === "wholesale" ? "wholesale" : "retail", { httpOnly: true, sameSite: "lax", secure: process.env.NODE_ENV === "production", path: "/", maxAge: 60 * 60 * 24 * 365 })
   const id = await cartId()
   const channel = await cartSalesChannel()
   if (id && channel) await sdk.store.cart.update(id, { sales_channel_id: channel }, { fields: "id" }, await auth()).catch(() => {})
