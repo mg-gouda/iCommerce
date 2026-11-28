@@ -176,6 +176,7 @@
     "cartGone": "Your cart is empty or was already ordered. Go back to the cart.",
     "placeFailed": "The order couldn't be placed. Check each section and try again.",
     "badLogin": "Email or password is wrong. Check both and try again.",
+    "tooManyLogins": "Too many failed sign-ins. Wait 15 minutes and try again.",
     "noAccount": "No buyer account for this email yet. Create one below.",
     "passwordShort": "Use at least 8 characters.",
     "emailTaken": "An account with this email exists. Sign in instead.",

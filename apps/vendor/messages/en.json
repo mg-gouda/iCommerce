@@ -91,6 +91,7 @@
     "country": "Pick the country your company is registered in.",
     "phone": "Use digits with country code, e.g. +20 100 123 4567.",
     "badLogin": "Email or password is wrong. Check both, or reset your password.",
+    "tooManyLogins": "Too many failed sign-ins. Wait 15 minutes and try again.",
     "noStore": "This email has no store yet. Apply to sell with the same email and password.",
     "expired": "Your session ended. Sign in again to continue.",
     "emailTaken": "This email already has an account with a different password. Sign in instead, or use another email.",

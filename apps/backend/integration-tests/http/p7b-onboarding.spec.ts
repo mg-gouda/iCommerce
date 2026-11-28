@@ -136,11 +136,11 @@ medusaIntegrationTestRunner({
       expect(count("password-reset", "nobody@test.com")).toBe(0)
       expect(count("password-reset", email)).toBe(1)
 
-      // 10 per hour per IP (and per email): the 11th from this IP → 429 + Retry-After.
-      for (let i = 0; i < 7; i++) await api.post("/password/forgot", { actor_type: "customer", email: `x${i}@test.com` }, ip)
+      // P7a "reset" bucket: 5 per hour per IP → the 6th from this IP is 429 + Retry-After.
+      for (let i = 0; i < 2; i++) await api.post("/password/forgot", { actor_type: "customer", email: `x${i}@test.com` }, ip)
       const limited = await api.post("/password/forgot", { actor_type: "customer", email: "y@test.com" }, ip).catch((e) => e.response)
       expect(limited.status).toBe(429)
-      expect(limited.headers["retry-after"]).toBe("3600")
+      expect(Number(limited.headers["retry-after"])).toBeGreaterThan(0)
       expect(limited.data.type).toBe("rate_limited")
     })
 
@@ -156,6 +156,10 @@ medusaIntegrationTestRunner({
       await api.post("/vendors/me", { description: "Pipes", phone: "+20 100 000 0000", city: "Cairo", logo: "http://x.test/l.png", payout_details: "CIB · EG00 1234" }, bearer(token))
       const mid = await api.get("/vendors/me/onboarding", bearer(token))
       expect(mid.data.steps).toMatchObject({ profile: true, logo: true, payout: true, product: false })
+      // Payout-detail change is audited without the bank details themselves.
+      const events = (await api.get("/admin/audit-events?action=vendor.payout_details_update", bearer(admin))).data.audit_events
+      expect(events).toHaveLength(1)
+      expect(JSON.stringify(events)).not.toContain("EG00")
       // Payout details never leak to the public store profile.
       const vend = await vendors().listVendors({ handle: "fresh" })
       await vendors().updateVendors({ id: vend[0].id, status: "approved" })

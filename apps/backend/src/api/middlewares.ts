@@ -10,6 +10,8 @@ import { NET_TERMS_PROVIDER } from "../modules/offline-payment/service"
 import { assertWritable, hiddenProductIds } from "../lib/plans"
 import { VENDOR_MODULE } from "../modules/vendor"
 import type VendorModuleService from "../modules/vendor/service"
+import { actorKey, rateLimit } from "../lib/rate-limit"
+import { auditMiddlewares } from "../lib/audit"
 
 // Medusa only applies CORS to /store, /admin, /auth; /vendors is ours.
 const vendorCors = cors({ origin: parseCorsOrigins(process.env.VENDOR_CORS ?? ""), credentials: true })
@@ -102,8 +104,19 @@ const publicCache = (req: MedusaRequest, res: MedusaResponse, next: MedusaNextFu
   next()
 }
 
+// P7a rate limits (Redis when REDIS_URL set). Logins count failures only; per IP (the Next apps forward X-Forwarded-For).
+const MIN = 60 * 1000
+const loginLimit = rateLimit("login", { max: 10, window: 15 * MIN, failuresOnly: true })
+const resetLimit = rateLimit("reset", { max: 5, window: 60 * MIN })
+const rfqLimit = rateLimit("rfq", { max: 20, window: 60 * MIN, key: actorKey })
+const chatLimit = rateLimit("chat", { max: 30, window: 60 * MIN, key: actorKey })
+
 export default defineMiddlewares({
   routes: [
+    { matcher: "/auth/:actor/emailpass", method: ["POST"], middlewares: [loginLimit] },
+    { matcher: "/auth/:actor/emailpass/reset-password", method: ["POST"], middlewares: [resetLimit] },
+    // P7b forgot-password shares P7a's "reset" bucket (5/h per IP); the handler has no limiter of its own.
+    { matcher: "/password/forgot", method: ["POST"], middlewares: [resetLimit] },
     ...["/store/products*", "/store/product-categories*", "/store/vendors/*"].map((matcher) => ({ matcher, method: ["GET" as const], middlewares: [publicCache] })),
     { matcher: "/store/products*", method: ["GET"], middlewares: [allowStoreProductFields] },
     ...["/store/products", "/store/products/:id"].map((matcher) => ({ matcher, method: ["GET" as const], middlewares: [hideReadOnlyVendors] })),
@@ -119,8 +132,10 @@ export default defineMiddlewares({
     { matcher: "/store/companies*", middlewares: [customerAuth] },
     { matcher: "/store/companies/me/kyc", method: ["POST"], middlewares: [kycUpload.array("files", 10)] },
     { matcher: "/store/quotes*", middlewares: [customerAuth] },
+    { matcher: "/store/quotes", method: ["POST"], middlewares: [rfqLimit] },
     // P5b chat: signed-in buyers only (guests → 401).
     { matcher: "/store/chat*", middlewares: [customerAuth] },
+    { matcher: "/store/chat/conversations", method: ["POST"], middlewares: [chatLimit] },
     ...["/store/payment-providers*", "/store/regions*", "/store/carts*"].map((matcher) => ({ matcher, middlewares: [optionalCustomer, hideNetTerms] })),
     ...["/store/products/:id/wholesale-tiers", "/store/products/wholesale-tiers"].map((matcher) => ({
       matcher,
@@ -140,6 +155,7 @@ export default defineMiddlewares({
     // Everything below /vendors/ needs a registered vendor actor. Handlers scope by auth_context.actor_id.
     { matcher: "/vendors/*", middlewares: [corsMw, vendorAuth] },
     { matcher: "/vendors/me", method: ["POST"], middlewares: [validateAndTransformBody(PostVendorMe)] },
+    { matcher: "/vendors/chat/conversations", method: ["POST"], middlewares: [chatLimit] },
     { matcher: "/vendors/products*", middlewares: [productsWritable] },
     { matcher: "/vendors/me/kyc", method: ["POST"], middlewares: [kycUpload.array("files", 10)] },
     { matcher: "/vendors/uploads", method: ["POST"], middlewares: [imageUpload.array("files", 10)] },
@@ -151,5 +167,6 @@ export default defineMiddlewares({
       method: ["POST" as const],
       middlewares: [validateAndTransformBody(PostAdminVendorNote)],
     })),
+    ...auditMiddlewares,
   ],
 })
