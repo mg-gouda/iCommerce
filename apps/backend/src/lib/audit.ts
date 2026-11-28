@@ -49,7 +49,7 @@ export const audited = (action: string, resource_type: string) => (req: MedusaRe
       action: action.replace(":action", String(req.params.action ?? "").replace(/-/g, "_")),
       resource_type,
       resource_id: req.params.id ?? created ?? null,
-      data: { ...scrub(req.params), ...scrub(req.body) },
+      data: scrub(req.body),
       ip: clientIp(req),
     }).catch((e) => req.scope.resolve(ContainerRegistrationKeys.LOGGER).error(`audit ${action} failed: ${e.message}`))
   })

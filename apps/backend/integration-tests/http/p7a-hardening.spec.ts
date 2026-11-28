@@ -131,7 +131,7 @@ medusaIntegrationTestRunner({
       const approve = all.find((e: Row) => e.action === "vendor.approve")
       expect(approve).toMatchObject({ actor_type: "admin", actor_id: adminId, ip: "10.9.9.9" })
       expect(JSON.stringify(approve.data)).not.toContain("+20") // free-text note never logged
-      expect(all.find((e: Row) => e.action === "fee_tier.update").data).toMatchObject({ percent: 5 })
+      expect(all.find((e: Row) => e.action === "fee_tier.update").data).toEqual({ percent: 5 })
       expect(JSON.stringify(all.find((e: Row) => e.action === "sales_branch.create").data)).not.toContain("Cairo")
 
       // Filters + pagination.
