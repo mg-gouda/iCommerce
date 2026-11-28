@@ -41,7 +41,8 @@ export async function Header({ q }: { q?: string }) {
       <div className="border-t border-white/10">
         <div className="mx-auto flex max-w-[1360px] flex-wrap items-center justify-between gap-2 px-4 py-2 md:px-8">
           {/* Plain form: works without JS; the server sets the mode cookie and moves an open cart to the matching channel. */}
-          <form action={setMode} role="group" aria-label={tb("modeLabel")} className="inline-flex gap-0.5 rounded-md bg-white/10 p-0.5">
+          <form action={setMode}>
+            <div role="group" aria-label={tb("modeLabel")} className="inline-flex gap-0.5 rounded-md bg-white/10 p-0.5">
             {(["retail", "wholesale"] as const).map((m) => (
               <button
                 key={m}
@@ -53,6 +54,7 @@ export async function Header({ q }: { q?: string }) {
                 {tb(`mode.${m}`)}
               </button>
             ))}
+            </div>
           </form>
           <nav aria-label={tb("b2bNav")} className="flex flex-wrap gap-x-5 gap-y-1 text-[13px]">
             <Link href={signedIn ? "/account/rfq" : "/login?next=/account/rfq"} className="text-on-navy-muted no-underline hover:text-on-navy hover:underline">{tb("rfqLink")}</Link>

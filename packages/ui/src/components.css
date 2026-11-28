@@ -2,7 +2,8 @@
    Logical properties only (RTL-safe). Values come from theme.css; fonts from next/font (no Google @import). */
 .ic-root, .ic-root * { box-sizing: border-box; }
 .ic-root { font-family: var(--font-sans); font-size: 14px; line-height: 21px; color: var(--ink); }
-.ic-root:lang(ar), .ic-root [lang="ar"] { font-family: var(--font-arabic); }
+/* Arabic uses --font-sans too (P7b perf): Plex Sans first, whose Latin glyphs match Plex Arabic's, so Latin runs on /ar reuse the
+   preloaded variable font and only Arabic-script files load. --font-arabic (Arabic first) cost 3 extra font files per page. */
 .ic-row { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; }
 .ic-stack { display: flex; flex-direction: column; gap: var(--space-3); }
 .ic-num { font-variant-numeric: tabular-nums; }
@@ -100,7 +101,7 @@
 .ic-login__brand { font-size: 18px; line-height: 24px; font-weight: 600; letter-spacing: -0.01em; }
 .ic-login__brand span { color: var(--glass-brand); }
 .ic-login__sub { font-size: 13px; line-height: 18px; color: var(--glass-ink-muted); margin: 0; }
-.ic-login .ic-label { color: var(--glass-ink-muted); }
+.ic-login .ic-label, .ic-login .ic-help { color: var(--glass-ink-muted); }
 .ic-login .ic-input { background: var(--glass-fill); border-color: var(--glass-line); color: var(--glass-ink); block-size: 36px; }
 .ic-login .ic-input::placeholder { color: var(--glass-ink-muted); }
 .ic-login .ic-input:focus-visible { outline-color: var(--brand); border-color: var(--brand); }

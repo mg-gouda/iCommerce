@@ -66,7 +66,7 @@ export async function ProductGrid({ tiles }: { tiles: Tile[] }) {
     <>
       {b2bMode && !wholesale && <WholesaleGate />}
       <ul className="m-0 grid list-none grid-cols-[repeat(auto-fill,minmax(160px,1fr))] gap-4 p-0 sm:grid-cols-[repeat(auto-fill,minmax(220px,1fr))] md:gap-6">
-        {tiles.map((p) => {
+        {tiles.map((p, i) => {
           const href = `/${locale}/p/${p.handle}`
           const range = ranges.get(p.id)
           const off = !b2bMode && p.compareAt && p.price ? Math.round((1 - p.price / p.compareAt) * 100) : 0
@@ -77,6 +77,7 @@ export async function ProductGrid({ tiles }: { tiles: Tile[] }) {
             <li key={p.id} className="flex">
               <ProductCard
                 className="w-full"
+                eager={i < 2}
                 href={href}
                 image={p.image ?? PLACEHOLDER}
                 imageAlt={p.title}
