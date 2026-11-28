@@ -12,8 +12,9 @@ const BACKEND = process.env.NEXT_PUBLIC_MEDUSA_BACKEND_URL ?? "http://localhost:
 const post = <T>(path: string, body: Record<string, unknown>, token?: string) =>
   sdk.client.fetch<T>(path, { method: "POST", body, headers: token ? { authorization: `Bearer ${token}` } : {} })
 
+// Shopper IP forwarded: the backend rate-limits failed logins per IP.
 const login = async (email: string, password: string) =>
-  (await post<{ token: string }>("/auth/customer/emailpass", { email, password })).token
+  (await sdk.client.fetch<{ token: string }>("/auth/customer/emailpass", { method: "POST", body: { email, password }, headers: await clientIp() })).token
 
 // A token for an identity with no customer actor (e.g. a vendor login) carries an empty actor_id.
 const hasActor = (token: string) => !!JSON.parse(Buffer.from(token.split(".")[1], "base64url").toString()).actor_id
@@ -42,6 +43,7 @@ export async function signIn(_: FormState, fd: FormData): Promise<FormState> {
     token = await login(email, password)
   } catch (e) {
     if (status(e) === 401) return { values, message: "badLogin" }
+    if (status(e) === 429) return { values, message: "tooManyLogins" }
     throw e
   }
   if (!hasActor(token)) return { values, message: "noAccount" }

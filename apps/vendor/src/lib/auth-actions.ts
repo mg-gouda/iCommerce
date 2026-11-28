@@ -1,6 +1,6 @@
 "use server"
 
-import { cookies } from "next/headers"
+import { cookies, headers } from "next/headers"
 import { redirect } from "next/navigation"
 import { api, ApiError, routeLocale, TOKEN_COOKIE } from "./api"
 import type { FormState } from "./types"
@@ -17,8 +17,11 @@ async function setToken(token: string) {
   })
 }
 
-const login = (email: string, password: string) =>
-  api<{ token: string }>("/auth/vendor/emailpass", { method: "POST", body: JSON.stringify({ email, password }) })
+// Vendor's IP forwarded: the backend rate-limits failed logins per IP.
+const login = async (email: string, password: string) => {
+  const ip = (await headers()).get("x-forwarded-for")?.split(",")[0].trim()
+  return api<{ token: string }>("/auth/vendor/emailpass", { method: "POST", body: JSON.stringify({ email, password }), headers: ip ? { "x-forwarded-for": ip } : {} })
+}
 
 // A login token for an identity that never applied has no actor yet → no vendor to load.
 const hasActor = (token: string) => !!JSON.parse(Buffer.from(token.split(".")[1], "base64url").toString()).actor_id
@@ -34,6 +37,7 @@ export async function signIn(_prev: FormState, fd: FormData): Promise<FormState>
     token = (await login(email, password)).token
   } catch (e) {
     if (e instanceof ApiError && e.status === 401) return { values, message: "badLogin" }
+    if (e instanceof ApiError && e.status === 429) return { values, message: "tooManyLogins" }
     throw e
   }
   if (!hasActor(token)) return { values, message: "noStore" }
