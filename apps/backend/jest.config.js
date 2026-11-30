@@ -10,6 +10,8 @@ module.exports = {
           parser: { syntax: "typescript", decorators: true },
           target: "es2021",
         },
+        // Keep import() native so ESM-only deps (marked, meilisearch) load through Jest's VM modules.
+        module: { type: "commonjs", ignoreDynamic: true },
       },
     ],
   },
