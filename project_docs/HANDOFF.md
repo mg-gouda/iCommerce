@@ -43,9 +43,13 @@ design-screens/   Claude Design screen sources
 | **P4 Money** (platform fee, commission, payout ledger, vendor plans) | ✅ merged (`3df4d89`) |
 | P5 Reports + sales org (P5a), TalkJS chat (P5b) | ✅ merged (`c70362c`) |
 | P6 ERP (Business Central + Odoo) | ⬜ |
+| P8 CMS (pages, blog, SEO) | ✅ merged (`96b40a7`) |
 | P7 Hardening (code: security, perf, SEO, onboarding) | ✅ merged (`fc183fe`); owner/ops part (deploy, DNS, UAT) open |
 
-## 4. Resume here: P6 (needs BC + Odoo sandbox creds), P8 CMS, or P7 ops (deploy)
+## 4. Resume here: P6 (needs BC + Odoo sandbox creds) or P7 ops (deploy)
+
+P8 CMS merged 2026-11-30 (`96b40a7`): contract `api/p8-content.md` (§7 as built). 50/50 integration tests. Seed `npx medusa exec ./src/scripts/seed-content.ts` → SEO defaults + draft stubs (about, contact, terms, privacy, shipping-returns) for the owner to write. Content is cached 300 s on the storefront (no revalidate webhook).
+
 
 P7 code merged 2026-11-30: contract `api/p7-hardening.md` (+ as-built notes), `security-checklist.md` (owner actions, secrets rotation), `perf.md` (Lighthouse mobile 93–98 Perf, 100 A11y/BP/SEO). 45/45 integration tests. Prod smoke: `pnpm smoke:prod`. Local http prod runs need `COOKIE_SECURE=false`.
 
