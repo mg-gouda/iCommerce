@@ -3,6 +3,7 @@ import Image from "next/image"
 import { notFound } from "next/navigation"
 import { getLocale, getTranslations } from "next-intl/server"
 import { Badge } from "@icommerce/ui"
+import { Footer } from "@/components/Footer"
 import { Breadcrumbs, Header } from "@/components/Header"
 import { ProductGrid, tileFromDoc } from "@/components/ProductGrid"
 import { VendorMark } from "@/components/VendorMark"
@@ -55,6 +56,7 @@ export default async function VendorPage({ params }: Props) {
           {hits.length ? <ProductGrid tiles={hits.map(tileFromDoc)} /> : <p className="m-0 text-ink-muted">{t("empty")}</p>}
         </section>
       </main>
+      <Footer />
     </>
   )
 }

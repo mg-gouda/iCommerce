@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 import { getLocale, getTranslations } from "next-intl/server"
+import { Footer } from "@/components/Footer"
 import { Breadcrumbs, Header } from "@/components/Header"
 import { ProductGrid, tileFromProduct } from "@/components/ProductGrid"
 import { abs, breadcrumbs, JsonLd, pageMeta } from "@/lib/seo"
@@ -34,6 +35,7 @@ export default async function CategoryPage({ params }: Props) {
         </div>
         {products.length ? <ProductGrid tiles={products.map(tileFromProduct)} /> : <p className="m-0 text-ink-muted">{t("empty")}</p>}
       </main>
+      <Footer />
     </>
   )
 }

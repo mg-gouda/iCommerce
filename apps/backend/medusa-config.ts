@@ -48,6 +48,7 @@ module.exports = defineConfig({
     { resolve: "./src/modules/vendor-plan" },
     { resolve: "./src/modules/sales-org" },
     { resolve: "./src/modules/audit" },
+    { resolve: "./src/modules/content" },
     {
       resolve: "@medusajs/medusa/file",
       options: {

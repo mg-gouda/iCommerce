@@ -38,3 +38,12 @@ npm i --no-save --registry=https://registry.yarnpkg.com lighthouse@12   # in a s
 CHROME_PATH=~/.cache/ms-playwright/chromium-1234/chrome-linux64/chrome \
   npx lighthouse http://localhost:3112/ar/search --chrome-flags="--headless=new --no-sandbox" --output=json --output-path=x.json
 ```
+
+## P8 blog post (2026-11-30)
+
+Same setup (storefront `next start` :3114, backend `medusa develop` :9114), one published post with a cover image, a table and a list. 3 runs each, median shown.
+
+| Page | Lang | Perf | A11y | Best pr. | SEO | FCP | LCP | TBT | CLS |
+|---|---|---|---|---|---|---|---|---|---|
+| Post `/blog/kilim-sourcing-…` | en | 95 [95, 95, 99] | 100 | 100 | 100 | 1.1 s | 2.9 s | 40 ms | 0 |
+| Post | ar | 92 [92, 92, 93] | 100 | 100 | 100 | 1.7 s | 3.2 s | 30 ms | 0.002 |

@@ -622,5 +622,37 @@
     "submit": "Set password and sign in",
     "newLink": "Request a new link",
     "missing": "This page needs the link from your email. Open the email again, or request a new link."
+  },
+  "content": {
+    "home": "Home",
+    "blog": "Blog",
+    "blogTitle": "iCommerce blog",
+    "blogIntro": "Sourcing guides, export notes and marketplace updates for buyers and suppliers.",
+    "tagTitle": "Posts tagged “{tag}”",
+    "tagsLabel": "Filter by tag",
+    "allTags": "All posts",
+    "by": "By {author}",
+    "updated": "Updated {date}",
+    "empty": "No posts yet.",
+    "emptyTag": "No posts with this tag yet.",
+    "newer": "Newer posts",
+    "older": "Older posts",
+    "pagination": "Blog pages",
+    "prevPost": "Older post",
+    "nextPost": "Newer post",
+    "postNav": "More posts",
+    "tags": "Tags",
+    "enOnly": "This page is available in English only.",
+    "enOnlyPost": "This post is available in English only."
+  },
+  "footer": {
+    "label": "Site links",
+    "blog": "Blog",
+    "about": "About iCommerce",
+    "contact": "Contact us",
+    "terms": "Terms of use",
+    "privacy": "Privacy policy",
+    "shipping-returns": "Shipping and returns",
+    "tagline": "Bridging the Globe. Egyptian manufacturers, wholesale and retail."
   }
 }
