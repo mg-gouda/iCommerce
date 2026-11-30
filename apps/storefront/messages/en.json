@@ -35,7 +35,8 @@
     "newHere": "New here?",
     "create": "Create account",
     "guestOrder": "Ordered as a guest?",
-    "track": "Track your order"
+    "track": "Track your order",
+    "forgot": "Forgot password?"
   },
   "cart": {
     "title": "Your cart",
@@ -112,7 +113,8 @@
   "category": {
     "home": "Home",
     "count": "{count, plural, =0 {No products} one {# product} other {# products}}",
-    "empty": "No products in this category yet."
+    "empty": "No products in this category yet.",
+    "metaDescription": "{count, plural, =0 {{name} from Egyptian manufacturers on iCommerce.} one {# {name} product from Egyptian manufacturers: wholesale and retail on iCommerce.} other {# {name} products from Egyptian manufacturers: wholesale and retail on iCommerce.}}"
   },
   "search": {
     "home": "Home",
@@ -123,7 +125,8 @@
     "categories": "Categories",
     "allCategories": "All categories",
     "emptyTitle": "No products match",
-    "emptyBody": "Check the spelling, use fewer words, or search by HS code."
+    "emptyBody": "Check the spelling, use fewer words, or search by HS code.",
+    "metaDescription": "Browse the full iCommerce catalog of Egyptian manufactured goods, with MOQ, wholesale tiers and verified suppliers."
   },
   "vendor": {
     "home": "Home",
@@ -195,9 +198,11 @@
     "pickSupplier": "Tick at least one supplier, or let iCommerce find suppliers.",
     "rfqEmpty": "Your quote request has no items.",
     "netRefused": "Net terms aren't available for this order. Choose another payment method.",
-    "tooMany": "Too many attempts. Wait an hour and try again.",
+    "tooMany": "Too many requests. Wait an hour, then try again.",
     "trackNotFound": "No order matches this number and email. Check both: the number is in your confirmation email.",
-    "orderNumber": "Enter the order number, digits only, e.g. 1042."
+    "orderNumber": "Enter the order number, digits only, e.g. 1042.",
+    "passwordMismatch": "The two passwords don't match.",
+    "linkInvalid": "This link is invalid, already used or expired. Request a new link below."
   },
   "address": {
     "firstName": "First name",
@@ -601,5 +606,21 @@
     "error": "Chat couldn’t load. Check your connection and try again.",
     "retry": "Try again",
     "unread": "{n, plural, one {# unread conversation} other {# unread conversations}}"
+  },
+  "forgot": {
+    "sub": "Enter your account email. We'll send a link to set a new password.",
+    "email": "Email",
+    "submit": "Send reset link",
+    "sent": "If {email} has an account, a reset link is on its way. It works once, within 1 hour.",
+    "back": "Back to sign in"
+  },
+  "setPassword": {
+    "sub": "Choose a new password for your account.",
+    "password": "New password",
+    "confirm": "Confirm password",
+    "help": "At least 8 characters.",
+    "submit": "Set password and sign in",
+    "newLink": "Request a new link",
+    "missing": "This page needs the link from your email. Open the email again, or request a new link."
   }
 }

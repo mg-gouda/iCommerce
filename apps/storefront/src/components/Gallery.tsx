@@ -10,7 +10,7 @@ export function Gallery({ images, alt }: { images: string[]; alt: string }) {
   return (
     <div className="flex flex-col gap-3">
       <div className="relative aspect-[4/3] overflow-hidden rounded-lg border border-line bg-surface">
-        <Image src={images[i]} alt={alt} fill priority sizes="(min-width: 1100px) 640px, 100vw" className="object-cover" />
+        <Image src={images[i]} alt={alt} fill preload loading="eager" fetchPriority="high" sizes="(min-width: 1100px) 640px, 100vw" className="object-cover" />
       </div>
       {images.length > 1 && (
         <ul className="m-0 flex list-none flex-wrap gap-2 p-0">

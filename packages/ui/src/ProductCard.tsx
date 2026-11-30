@@ -27,17 +27,19 @@ export type ProductCardProps = HTMLAttributes<HTMLElement> & {
   ctaPrimary?: boolean
   /** Replaces the default CTA button, e.g. <AddToCartButton />. */
   action?: ReactNode
+  /** Above-the-fold tile (likely LCP): load the image eagerly at high priority. */
+  eager?: boolean
 }
 
 export function ProductCard({
   href, image, imageAlt, vendor, verified, title, currency, price, priceMax, compareAt, unit,
-  flags, facts, cta, ctaPrimary, action, className, ...props
+  flags, facts, cta, ctaPrimary, action, eager, className, ...props
 }: ProductCardProps) {
   const sale = compareAt != null && compareAt > price
   return (
     <article className={cx("ic-card", className)} {...props}>
       <div className="ic-card__media">
-        <Image src={image} alt={imageAlt} fill sizes="(min-width: 640px) 260px, 50vw" />
+        <Image src={image} alt={imageAlt} fill sizes="(min-width: 640px) 260px, 50vw" loading={eager ? "eager" : undefined} fetchPriority={eager ? "high" : undefined} />
         {flags && <div className="ic-card__flags">{flags}</div>}
       </div>
       <div className="ic-card__body">

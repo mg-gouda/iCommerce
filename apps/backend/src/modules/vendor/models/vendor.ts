@@ -21,6 +21,9 @@ const Vendor = model.define("vendor", {
   // File module ids of private KYC docs. Never exposed as URLs.
   kyc_files: model.json().nullable(),
   legacy_id: model.text().unique().nullable(),
+  // P7b: free-text bank details for payouts (vendor + admin only; never in store responses).
+  payout_details: model.text().nullable(),
+  onboarding_dismissed_at: model.dateTime().nullable(),
   users: model.hasMany(() => VendorUser, { mappedBy: "vendor" }),
 })
 

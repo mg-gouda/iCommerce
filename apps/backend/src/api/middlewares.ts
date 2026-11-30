@@ -98,6 +98,12 @@ const parentOrdersOnly = (req: MedusaRequest, _res: MedusaResponse, next: Medusa
   next()
 }
 
+// P7b: anonymous catalog reads may sit in a CDN/browser cache for a minute (signed-in reads can carry customer pricing).
+const publicCache = (req: MedusaRequest, res: MedusaResponse, next: MedusaNextFunction) => {
+  if (!req.headers.authorization && !req.headers.cookie) res.setHeader("Cache-Control", "public, max-age=60, stale-while-revalidate=300")
+  next()
+}
+
 // P7a rate limits (Redis when REDIS_URL set). Logins count failures only; per IP (the Next apps forward X-Forwarded-For).
 const MIN = 60 * 1000
 const loginLimit = rateLimit("login", { max: 10, window: 15 * MIN, failuresOnly: true })
@@ -109,6 +115,9 @@ export default defineMiddlewares({
   routes: [
     { matcher: "/auth/:actor/emailpass", method: ["POST"], middlewares: [loginLimit] },
     { matcher: "/auth/:actor/emailpass/reset-password", method: ["POST"], middlewares: [resetLimit] },
+    // P7b forgot-password shares P7a's "reset" bucket (5/h per IP); the handler has no limiter of its own.
+    { matcher: "/password/forgot", method: ["POST"], middlewares: [resetLimit] },
+    ...["/store/products*", "/store/product-categories*", "/store/vendors/*"].map((matcher) => ({ matcher, method: ["GET" as const], middlewares: [publicCache] })),
     { matcher: "/store/products*", method: ["GET"], middlewares: [allowStoreProductFields] },
     ...["/store/products", "/store/products/:id"].map((matcher) => ({ matcher, method: ["GET" as const], middlewares: [hideReadOnlyVendors] })),
     // Own-order routes (handlers 404 on anyone else's order).

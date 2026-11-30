@@ -94,3 +94,39 @@ export async function signOut(fd: FormData) {
   ;(await cookies()).delete(TOKEN_COOKIE)
   redirect(`/${routeLocale(fd)}/login`)
 }
+
+// P7b: forgot password → always the same "sent" state (backend 204s for unknown emails too).
+export async function requestReset(_prev: FormState, fd: FormData): Promise<FormState> {
+  const email = String(fd.get("email") ?? "").trim()
+  if (!EMAIL.test(email)) return { values: { email }, fieldErrors: { email: "email" } }
+  const ip = (await headers()).get("x-forwarded-for")?.split(",")[0].trim()
+  try {
+    await api("/password/forgot", {
+      method: "POST",
+      body: JSON.stringify({ actor_type: "vendor", email, locale: routeLocale(fd) }),
+      headers: ip ? { "x-forwarded-for": ip } : {},
+    })
+  } catch (e) {
+    if (e instanceof ApiError && e.status === 429) return { values: { email }, message: "tooMany" }
+    throw e
+  }
+  return { ok: true, values: { email } }
+}
+
+/** Invite + reset links land here: set the password, then sign in with it. */
+export async function setPassword(_prev: FormState, fd: FormData): Promise<FormState> {
+  const password = String(fd.get("password") ?? "")
+  if (password.length < 8) return { fieldErrors: { password: "passwordShort" } }
+  if (password !== fd.get("confirm")) return { fieldErrors: { confirm: "passwordMismatch" } }
+  let token: string
+  try {
+    const { email } = await api<{ email: string }>("/password/reset", { method: "POST", body: JSON.stringify({ token: String(fd.get("token") ?? ""), password }) })
+    token = (await login(email, password)).token
+  } catch (e) {
+    if (e instanceof ApiError && e.status === 400) return { message: "linkInvalid" }
+    throw e
+  }
+  if (!hasActor(token)) return { message: "noStore" }
+  await setToken(token)
+  redirect(`/${routeLocale(fd)}/dashboard`)
+}

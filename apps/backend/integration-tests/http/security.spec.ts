@@ -32,6 +32,7 @@ const STORE_PUBLIC = [
   "/store/products/[id]/wholesale-tiers",
   "/store/products/wholesale-tiers",
   "/store/vendors/[handle]",
+  "/store/vendors", // P7b: approved vendor handles for the sitemap
 ]
 const PASSWORD = "Passw0rd!"
 const claims = (t: string) => JSON.parse(Buffer.from(t.split(".")[1], "base64url").toString())

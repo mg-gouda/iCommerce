@@ -58,6 +58,26 @@ The owner side stays out of scope here: hosting/deploy, DNS cutover, UAT with pi
    - An admin column shows invite status: never sent / sent at / accepted at.
 4. **Vendor onboarding checklist** on the vendor dashboard until done: profile complete, logo, payout details, first product, shipping option set. It's dismissible per vendor and in EN + AR.
 
+### P7b API (as built)
+
+| Route | Auth | Body → response |
+|---|---|---|
+| `POST /admin/vendors/:id/invite` | admin | `{ locale? }` → `{ invite: { email, sent_at } }`. Emails the owner (first `owner` user). Re-send allowed. |
+| `POST /admin/vendors/invite` | admin | `{ locale? }` → `{ sent, skipped }`. Imported vendors (`legacy_id` set) whose owner has no emailpass login; skips owners invited < 7 days ago. |
+| `GET /admin/vendors` | admin | each vendor + `invite: { sent_at, accepted_at, has_login }` |
+| `POST /password/forgot` | public | `{ actor_type: vendor\|customer, email, locale? }` → **204** always (no enumeration). Rate limit: P7a `resetLimit` ("reset" bucket shared with `/auth/:actor/emailpass/reset-password`, 5/h per IP) → 429 `{ type: "rate_limited" }` + `Retry-After`. |
+| `POST /password/reset` | public | `{ token, password (≥ 8) }` → `{ email, actor_type }`; bad/used/expired → 400 "This link is invalid or has expired." Caller then signs in via `/auth/{actor}/emailpass`. |
+| `GET /vendors/me/onboarding` | vendor | `{ dismissed, steps: { profile, logo, payout, product, shipping } \| null }` |
+| `POST /vendors/me/onboarding` | vendor | dismisses (sets `vendor.onboarding_dismissed_at`) |
+| `GET /store/vendors` | publishable key | `{ vendors: [{ id, handle, updated_at }], count }`, approved only (sitemap) |
+
+- Tokens: `password_token { token_hash (sha256), actor_type, email, purpose: invite\|reset, expires_at, used_at }` in the vendor module. 32 random bytes, base64url, only in the emailed link `…/{locale}/set-password?token=`. Burned with one `UPDATE … WHERE used_at IS NULL`. The stored notification row drops `data.url`.
+- A reset sets the password on the shared emailpass identity (or creates it: imported vendors have none) and links `app_metadata.{actor}_id`.
+- Links: vendor → `VENDOR_PORTAL_URL`, customer → `STOREFRONT_URL`, both `/{locale}/set-password`. Forgot-password pages: `/{locale}/forgot-password` on both apps.
+- **Deviation: payout details.** No payout-detail field existed, so P7b adds `vendor.payout_details` (free text, ≤ 2000, set via `POST /vendors/me`, shown in admin vendor detail, never in store responses). P7a's audit event for "vendor payout-detail changes" should hook `POST /vendors/me` when `payout_details` changes.
+- Profile step = description + phone + city + country all set.
+- Cache: anonymous (`no authorization`, `no cookie`) `GET /store/products*`, `/store/product-categories*`, `/store/vendors/*` → `Cache-Control: public, max-age=60, stale-while-revalidate=300`.
+
 ## Tests
 - Integration:
   - rate limiter (429 + Retry-After; Redis and memory backends)

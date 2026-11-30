@@ -262,7 +262,7 @@ export default async function importWp({ container, args }: ExecArgs) {
       report.vendors.created += batch.length
       logger.info(`import-wp: vendors created ${report.vendors.created}/${create.length}`)
     }
-    // ponytail: owner gets no auth identity/password; WP users are sent a password-reset invite later (invite flow not built yet).
+    // Owner gets no auth identity/password; admin "Invite imported vendors" (P7b) emails a set-password link.
     for (const batch of chunks(ownerFor, BATCH)) {
       await vendorSvc.createVendorUsers(
         batch.map((o) => ({ email: o.email, role: "owner" as const, vendor_id: existing.get(o.legacy_id)!.id })),

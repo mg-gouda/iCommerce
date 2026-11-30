@@ -10,4 +10,6 @@ export const GetAdminVendors = z.object({
   offset: z.coerce.number().int().min(0).default(0),
 })
 
+export const PostAdminVendorInvite = z.object({ locale: z.enum(["en", "ar"]).optional() }).strict()
+
 export type PostAdminVendorNoteType = z.infer<typeof PostAdminVendorNote>

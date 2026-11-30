@@ -59,7 +59,8 @@ export const audited = (action: string, resource_type: string) => (req: MedusaRe
 type Method = "POST" | "PUT" | "DELETE"
 // [method, matcher, action, resource_type]. P7a contract §4.
 const ADMIN_AUDIT: [Method, string, string, string][] = [
-  ["POST", "/admin/vendors/:id/:action", "vendor.:action", "vendor"],
+  ["POST", "/admin/vendors/:id/:action", "vendor.:action", "vendor"], // incl. P7b :id/invite → vendor.invite
+  ["POST", "/admin/vendors/invite", "vendor.invite_bulk", "vendor"],
   ["POST", "/admin/companies/:id/:action", "company.:action", "company"],
   ["POST", "/admin/companies/:id", "company.update", "company"],
   ["POST", "/admin/fee-tiers", "fee_tier.create", "fee_tier"],

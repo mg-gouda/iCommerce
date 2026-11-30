@@ -15,7 +15,7 @@ const fail = (e: unknown, values: Record<string, string>): FormState => {
 }
 
 export async function saveProfile(_prev: FormState, fd: FormData): Promise<FormState> {
-  const values = Object.fromEntries(["name", "description", "phone", "email", "country", "city"].map((k) => [k, str(fd, k)]))
+  const values = Object.fromEntries(["name", "description", "phone", "email", "country", "city", "payout_details"].map((k) => [k, str(fd, k)]))
   const fieldErrors: Record<string, string> = {}
   if (!values.name) fieldErrors.name = "companyRequired"
   if (values.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email)) fieldErrors.email = "email"
@@ -38,6 +38,7 @@ export async function saveProfile(_prev: FormState, fd: FormData): Promise<FormS
         email: values.email || null,
         country: values.country || null,
         city: values.city || null,
+        payout_details: values.payout_details || null,
         ...(logoUrl && { logo: logoUrl }),
         ...(bannerUrl && { banner: bannerUrl }),
       }),
@@ -72,4 +73,9 @@ export async function submitKyc(_prev: FormState, fd: FormData): Promise<FormSta
   }
   revalidatePath("/[locale]/dashboard", "layout")
   return { ok: true, values }
+}
+
+export async function dismissOnboarding() {
+  await api("/vendors/me/onboarding", { method: "POST" })
+  revalidatePath("/[locale]/dashboard", "page")
 }

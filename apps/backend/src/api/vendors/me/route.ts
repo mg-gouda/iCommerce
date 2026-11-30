@@ -1,5 +1,7 @@
 import type { AuthenticatedMedusaRequest, MedusaResponse } from "@medusajs/framework/http"
+import { audit } from "../../../lib/audit"
 import { vendorPlanState } from "../../../lib/plans"
+import { clientIp } from "../../../lib/rate-limit"
 import { VENDOR_MODULE } from "../../../modules/vendor"
 import type VendorModuleService from "../../../modules/vendor/service"
 import { getCaller } from "../helpers"
@@ -24,7 +26,12 @@ export async function GET(req: AuthenticatedMedusaRequest, res: MedusaResponse) 
 // Allowed for any vendor status (pending/suspended included). Status/KYC fields are not in the schema.
 export async function POST(req: AuthenticatedMedusaRequest<PostVendorMeType>, res: MedusaResponse) {
   const svc: VendorModuleService = req.scope.resolve(VENDOR_MODULE)
-  const { vendor } = await getCaller(req)
+  const { vendor, user } = await getCaller(req)
   await svc.updateVendors({ id: vendor.id, ...req.validatedBody })
+  // P7a/P7b: payout-detail changes are audited (no values: bank details stay out of the log).
+  const payout = req.validatedBody.payout_details
+  if (payout !== undefined && (payout ?? null) !== (vendor.payout_details ?? null)) {
+    await audit(req.scope, { actor_type: "vendor", actor_id: user.id, action: "vendor.payout_details_update", resource_type: "vendor", resource_id: vendor.id, ip: clientIp(req) })
+  }
   res.json(await me(req))
 }

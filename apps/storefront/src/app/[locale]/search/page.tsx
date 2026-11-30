@@ -1,10 +1,19 @@
-import { getTranslations } from "next-intl/server"
+import type { Metadata } from "next"
+import { getLocale, getTranslations } from "next-intl/server"
 import { Breadcrumbs, Header } from "@/components/Header"
 import { ProductGrid, tileFromDoc } from "@/components/ProductGrid"
 import { Link } from "@/i18n/navigation"
 import { searchProducts } from "@/lib/search"
+import { pageMeta } from "@/lib/seo"
 
 type SP = { q?: string; category?: string }
+
+// Filtered/queried result pages are noindex (endless combinations); the bare catalog page is indexable.
+export async function generateMetadata({ searchParams }: { searchParams: Promise<SP> }): Promise<Metadata> {
+  const { q, category } = await searchParams
+  const t = await getTranslations("search")
+  return pageMeta({ locale: await getLocale(), path: "/search", title: t("all"), description: t("metaDescription"), noindex: !!(q || category) })
+}
 
 export default async function SearchPage({ searchParams }: { searchParams: Promise<SP> }) {
   const { q = "", category } = await searchParams

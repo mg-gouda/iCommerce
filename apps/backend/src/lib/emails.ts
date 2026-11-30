@@ -37,6 +37,9 @@ const STR = {
     "order-delivered": { subject: (d: EmailData) => `Order #${d.display_id} delivered`, intro: "Your items were delivered. Something wrong? You can request a return from your order page." },
     "plan-past-due": { subject: (d: EmailData) => `Payment due for your ${d.plan_name} plan`, intro: "Your plan period has ended and the payment is pending. Your products stay visible until the due date below; after that they are hidden from the store and product editing pauses until payment. Contact iCommerce to pay." },
     "order-canceled": { subject: (d: EmailData) => `Order #${d.display_id}: items cancelled by the seller`, intro: "Sorry, the seller below cancelled these items from your order. Items from other sellers are not affected." },
+    "vendor-invite": { subject: () => "Your store is waiting on the new iCommerce", intro: "gosoor.com.eg is now iCommerce. Your store and products moved over; set a password to sign in to the vendor portal. This link works once and expires in 7 days." },
+    "password-reset": { subject: () => "Reset your iCommerce password", intro: "Someone asked to reset the password for this email. If it was you, use the link below; it works once and expires in 1 hour. If not, ignore this email." },
+    setPassword: "Set password",
     reason: "Reason",
     refund: {
       cod: "You chose cash on delivery, so nothing was charged for these items.",
@@ -56,6 +59,9 @@ const STR = {
     "order-delivered": { subject: (d: EmailData) => `تم توصيل الطلب رقم ${d.display_id}`, intro: "تم توصيل منتجاتك. هل هناك مشكلة؟ يمكنك طلب إرجاع من صفحة الطلب." },
     "plan-past-due": { subject: (d: EmailData) => `مستحق دفع اشتراك باقة ${d.plan_name}`, intro: "انتهت فترة باقتك ولم يتم الدفع بعد. تظل منتجاتك ظاهرة حتى تاريخ الاستحقاق أدناه، وبعده تُخفى من المتجر ويتوقف تعديل المنتجات حتى الدفع. تواصل مع iCommerce للدفع." },
     "order-canceled": { subject: (d: EmailData) => `الطلب رقم ${d.display_id}: ألغى البائع بعض المنتجات`, intro: "نأسف، ألغى البائع التالي هذه المنتجات من طلبك. لا يتأثر ما طلبته من بائعين آخرين." },
+    "vendor-invite": { subject: () => "متجرك بانتظارك على iCommerce الجديد", intro: "أصبح gosoor.com.eg الآن iCommerce. نُقل متجرك ومنتجاتك، فعيّن كلمة مرور لتسجيل الدخول إلى بوابة البائع. يعمل هذا الرابط مرة واحدة وتنتهي صلاحيته خلال 7 أيام." },
+    "password-reset": { subject: () => "إعادة تعيين كلمة مرور iCommerce", intro: "طلب أحدهم إعادة تعيين كلمة المرور لهذا البريد. إن كنت أنت، فاستخدم الرابط أدناه؛ يعمل مرة واحدة وتنتهي صلاحيته خلال ساعة. وإن لم تكن أنت، فتجاهل هذه الرسالة." },
+    setPassword: "تعيين كلمة المرور",
     reason: "السبب",
     refund: {
       cod: "اخترت الدفع عند الاستلام، لذلك لم يُخصم منك أي مبلغ مقابل هذه المنتجات.",
@@ -64,7 +70,7 @@ const STR = {
     seller: "البائع", carrier: "شركة الشحن", tracking: "رقم التتبع", track: "تتبع الشحنة", amount: "المبلغ", bank: "بيانات الحساب البنكي",
   },
 }
-export type Template = "order-placed" | "bank-transfer" | "vendor-new-order" | "order-shipped" | "order-delivered" | "order-canceled" | "plan-past-due" | B2bTemplate
+export type Template = "order-placed" | "bank-transfer" | "vendor-new-order" | "order-shipped" | "order-delivered" | "order-canceled" | "plan-past-due" | "vendor-invite" | "password-reset" | B2bTemplate
 
 export function render(template: Template, d: EmailData, l: Locale) {
   const s = { ...STR[l], ...B2B_STR[l] }
@@ -89,7 +95,7 @@ ${d.items.map((i) => `<tr><td style="padding:8px;border-top:1px solid #e5ddd0">$
     d.body && `<p style="margin:12px 0 4px"><b>${s.message}:</b></p><blockquote style="margin:0;white-space:pre-wrap;background:#f7f2ea;padding:12px;border-radius:6px">${esc(d.body)}</blockquote>`,
     d.note && row(s.note, esc(d.note)),
     d.due_date && row(s.due, esc(d.due_date)),
-    d.url && `<p style="margin:16px 0"><a href="${esc(d.url)}" style="background:#ff7a1a;color:#1c2b5a;font-weight:bold;padding:10px 16px;border-radius:6px;text-decoration:none;display:inline-block">${template === "company-invite" ? s.accept : s.open}</a></p>`,
+    d.url && `<p style="margin:16px 0"><a href="${esc(d.url)}" style="background:#ff7a1a;color:#1c2b5a;font-weight:bold;padding:10px 16px;border-radius:6px;text-decoration:none;display:inline-block">${template === "company-invite" ? s.accept : template.endsWith("-invite") || template === "password-reset" ? s.setPassword : s.open}</a></p>`,
     // Buyer emails link to the order tracking page (works for guests: order number + email). Needs STOREFRONT_URL.
     // B2B templates (quote-/company-/invoice-) carry their own links.
     (template.startsWith("order-") || template === "bank-transfer") && process.env.STOREFRONT_URL &&
@@ -126,7 +132,8 @@ export async function sendEmail(
       to: m.to,
       channel: "email",
       template: m.template,
-      data: { ...m.data, locale },
+      // `url` stays out of the stored notification row: set-password links carry a raw one-time token.
+      data: { ...m.data, url: undefined, locale },
       content: render(m.template, m.data, locale),
       idempotency_key: m.key,
     })

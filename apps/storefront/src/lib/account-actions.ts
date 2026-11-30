@@ -170,3 +170,36 @@ export async function requestReturn(_: FormState, fd: FormData): Promise<FormSta
   refresh()
   return { ok: true }
 }
+
+// P7b: forgot password → always the same "sent" state (backend 204s for unknown emails too).
+export async function requestReset(_: FormState, fd: FormData): Promise<FormState> {
+  const email = str(fd, "email")
+  if (!EMAIL.test(email)) return { values: { email }, fieldErrors: { email: "email" } }
+  // Plain fetch: the sdk JSON-parses every body and this route answers 204.
+  const res = await fetch(`${BACKEND}/password/forgot`, {
+    method: "POST",
+    headers: { "content-type": "application/json", ...(await clientIp()) },
+    body: JSON.stringify({ actor_type: "customer", email, locale: routeLocale(fd) }),
+  })
+  if (res.status === 429) return { values: { email }, message: "tooMany" }
+  if (!res.ok) throw new Error(`password/forgot ${res.status}`)
+  return { ok: true, values: { email } }
+}
+
+/** Reset link lands here: set the password, then sign in with it. */
+export async function setPassword(_: FormState, fd: FormData): Promise<FormState> {
+  const password = String(fd.get("password") ?? "")
+  if (password.length < 8) return { fieldErrors: { password: "passwordShort" } }
+  if (password !== fd.get("confirm")) return { fieldErrors: { confirm: "passwordMismatch" } }
+  let token: string
+  try {
+    const { email } = await post<{ email: string }>("/password/reset", { token: str(fd, "token"), password })
+    token = await login(email, password)
+  } catch (e) {
+    if (status(e) === 400) return { message: "linkInvalid" }
+    throw e
+  }
+  if (!hasActor(token)) return { message: "noAccount" }
+  await startSession(token)
+  redirect(`/${routeLocale(fd)}/account`)
+}
