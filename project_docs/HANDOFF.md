@@ -43,9 +43,12 @@ design-screens/   Claude Design screen sources
 | **P4 Money** (platform fee, commission, payout ledger, vendor plans) | ✅ merged (`3df4d89`) |
 | P5 Reports + sales org (P5a), TalkJS chat (P5b) | ✅ merged (`c70362c`) |
 | P6 ERP (Business Central + Odoo) | ⬜ |
-| P7 Hardening + launch | ⬜ |
+| P7 Hardening (code: security, perf, SEO, onboarding) | ✅ merged (`fc183fe`); owner/ops part (deploy, DNS, UAT) open |
 
-## 4. Resume here: start P6 (needs BC + Odoo sandbox creds) or P7
+## 4. Resume here: P6 (needs BC + Odoo sandbox creds), P8 CMS, or P7 ops (deploy)
+
+P7 code merged 2026-11-30: contract `api/p7-hardening.md` (+ as-built notes), `security-checklist.md` (owner actions, secrets rotation), `perf.md` (Lighthouse mobile 93–98 Perf, 100 A11y/BP/SEO). 45/45 integration tests. Prod smoke: `pnpm smoke:prod`. Local http prod runs need `COOKIE_SECURE=false`.
+
 
 P5 merged 2026-11-20: contracts `api/p5-backend.md`, `api/p5b-chat.md`. 31/31 integration tests. TalkJS test app keys live only in gitignored env files; before go-live see p5b-chat.md §0. Light palette changed 2026-11-20 (owner): 60/30/10 `#F7F2EA` / `#1C2B5A` / `#FF7A1A`, see `design-system/README.md`. Main checkout env files now point to DB `icommerce_p5b` on :9000/:3000/:3001.
 
@@ -134,14 +137,14 @@ This must print nothing.
 
 ## 9. Known issues / open items
 
-- **Before staging:** the production backend build (`medusa start` from `.medusa/server`) doesn't show the custom admin pages (Companies, Invoices, Vendors, RFQs return 404), and the admin cookie fails over http unless `NODE_ENV=development`. Works under `medusa develop`.
+- ~~Prod admin pages 404~~ fixed in P7a: cause was the Secure admin cookie over http; set `COOKIE_SECURE=false` for local prod runs only.
 - **GitHub Actions** can't run: the account is locked for a billing issue (owner removed the payment method; lock persisted). `.github/workflows/ci.yml` is ready. Run checks locally until it's fixed.
 - **About 2,000 WP product photos are missing** (Jun–Sep 2022, after the June backup). They are recoverable only if the owner's HDD has `wp-content/uploads/2022/06`–`/09`.
 - **Ponytails worth revisiting:**
-  - In-memory rate limiter (move to Redis for multi-instance).
+  - ~~In-memory rate limiter~~ Redis since P7a (memory fallback without `REDIS_URL`). It trusts the first `X-Forwarded-For` hop, so the edge proxy must overwrite that header.
   - Refunds are manual.
   - Partial vendor cancel leaves the full payment authorized.
-  - Vendor owner accounts from the WP import have no password (a reset-invite flow is needed).
+  - ~~Imported vendors have no password~~ admin invite + set-password since P7b. `payout_details` is plain text, not encrypted at rest.
   - Fractional-step products are quote-only (cart quantity is an integer); orders do support decimals.
   - Search tiles have no MOQ.
   - The RFQ draft is kept in a cookie (about 30 lines max).
