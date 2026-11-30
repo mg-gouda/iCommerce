@@ -22,3 +22,30 @@ body {
 .ic-prose table { border-collapse: collapse; font-size: 14px; display: block; overflow-x: auto; }
 .ic-prose :where(th, td) { border: 1px solid var(--line); padding: var(--space-2) var(--space-3); text-align: start; }
 .ic-prose th { background: var(--ground); font-weight: 600; }
+
+/* P8 pages + blog posts (server-rendered, sanitized markdown: h2–h4, p, lists, a, blockquote, code, img, table) */
+.ic-article { display: flex; flex-direction: column; gap: 16px; max-inline-size: 70ch; font-size: 16px; line-height: 1.7; color: var(--ink); overflow-wrap: anywhere; }
+.ic-article:lang(ar) { line-height: 1.85; }
+.ic-article :where(p, ul, ol, h2, h3, h4, blockquote, pre, table, hr) { margin: 0; }
+.ic-article :where(h2, h3, h4) { font-weight: 600; text-wrap: balance; margin-block-start: 8px; }
+.ic-article h2 { font-size: 20px; line-height: 28px; }
+.ic-article h3 { font-size: 18px; line-height: 26px; }
+.ic-article h4 { font-size: 16px; line-height: 24px; }
+.ic-article p { text-wrap: pretty; }
+.ic-article :where(ul, ol) { padding-inline-start: 24px; display: flex; flex-direction: column; gap: 6px; }
+.ic-article ul { list-style: disc; }
+.ic-article ol { list-style: decimal; }
+.ic-article li::marker { color: var(--ink-muted); }
+.ic-article a { color: var(--brand-ink); text-decoration: underline; text-underline-offset: 2px; }
+.ic-article a:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; border-radius: 2px; }
+.ic-article blockquote { padding: 12px 16px; background: var(--ground); border: 1px solid var(--line); border-radius: var(--radius-md); }
+.ic-article blockquote > * + * { margin-block-start: 8px; }
+.ic-article code { font-family: var(--font-mono); font-size: 0.875em; background: var(--ground); border-radius: var(--radius-sm); padding: 1px 4px; unicode-bidi: isolate; }
+/* Code reads left-to-right in both languages. */
+.ic-article pre { direction: ltr; text-align: left; overflow-x: auto; padding: 12px 16px; background: var(--ground); border: 1px solid var(--line); border-radius: var(--radius-md); font-size: 14px; line-height: 1.5; }
+.ic-article pre code { background: none; padding: 0; }
+.ic-article img { max-inline-size: 100%; block-size: auto; border-radius: var(--radius-md); }
+.ic-article table { border-collapse: collapse; font-size: 14px; display: block; overflow-x: auto; max-inline-size: 100%; }
+.ic-article :where(th, td) { border: 1px solid var(--line); padding: 8px 12px; text-align: start; }
+.ic-article th { background: var(--ground); font-weight: 600; }
+.ic-article hr { border: 0; border-block-start: 1px solid var(--line); }

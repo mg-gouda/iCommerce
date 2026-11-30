@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import { cookies } from "next/headers"
 import { getLocale, getTranslations } from "next-intl/server"
 import { money } from "@icommerce/ui"
+import { Footer } from "@/components/Footer"
 import { Header } from "@/components/Header"
 import { TrackForm } from "@/components/OrderForms"
 import { PaymentPanel, Shipments } from "@/components/OrderView"
@@ -77,6 +78,7 @@ export default async function TrackPage() {
           </section>
         )}
       </main>
+      <Footer />
     </>
   )
 }

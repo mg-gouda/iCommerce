@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import { getLocale, getTranslations } from "next-intl/server"
 import { Badge } from "@icommerce/ui"
+import { Footer } from "@/components/Footer"
 import { Header } from "@/components/Header"
 import { RfqQuickForm } from "@/components/RfqForms"
 import { ProductGrid, tileFromProduct } from "@/components/ProductGrid"
@@ -82,6 +83,7 @@ export default async function Home() {
           <a href={`${VENDOR_PORTAL}/${locale}/signup`} className="ic-btn no-underline">{t("sellCta")}</a>
         </aside>
       </main>
+      <Footer />
     </>
   )
 }

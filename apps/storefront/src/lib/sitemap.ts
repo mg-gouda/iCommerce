@@ -1,4 +1,5 @@
 import { routing } from "@/i18n/routing"
+import { contentSitemap } from "./content"
 import { abs, SITE } from "./seo"
 
 // P7b sitemap: index → static, categories, vendors, products-N (≤ 25k products = 50k <url>s per file, one per locale).
@@ -7,7 +8,8 @@ export const PER_FILE = 25_000
 const PAGE = 1000
 export const HEADERS = { "content-type": "application/xml; charset=utf-8", "cache-control": "public, max-age=3600, stale-while-revalidate=86400" }
 
-type Entry = { path: string; lastmod?: string }
+/** `langs`: locales that have content (P8 items without AR list `en` only); default = all. */
+type Entry = { path: string; lastmod?: string; langs?: string[] }
 
 /** Store GET with the publishable key, cached for an hour in the Next data cache. */
 async function store<T>(path: string): Promise<T> {
@@ -45,18 +47,27 @@ export async function vendorEntries(): Promise<Entry[]> {
   return vendors.map((v) => ({ path: `/v/${v.handle}`, lastmod: v.updated_at }))
 }
 
-export const staticEntries = (): Entry[] => [{ path: "/" }, { path: "/search" }]
+export const staticEntries = (): Entry[] => [{ path: "/" }, { path: "/search" }, { path: "/blog" }]
+
+/** P8: published pages + posts, lastmod = updated_at. */
+export async function contentEntries(): Promise<Entry[]> {
+  const { pages, posts } = await contentSitemap()
+  return [
+    ...pages.map((p) => ({ path: `/pages/${p.slug}`, lastmod: p.updated_at, langs: p.langs })),
+    ...posts.map((p) => ({ path: `/blog/${p.slug}`, lastmod: p.updated_at, langs: p.langs })),
+  ]
+}
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;")
 
 /** One <url> per locale, each listing every language alternate + x-default. */
 export function urlset(entries: Entry[]) {
-  const alt = (path: string) =>
-    [...routing.locales.map((l) => [l, abs(l, path)]), ["x-default", abs(routing.defaultLocale, path)]]
+  const alt = (path: string, langs: readonly string[]) =>
+    [...langs.map((l) => [l, abs(l, path)]), ["x-default", abs(routing.defaultLocale, path)]]
       .map(([l, href]) => `<xhtml:link rel="alternate" hreflang="${l}" href="${esc(href)}"/>`)
       .join("")
-  const urls = entries.flatMap((e) =>
-    routing.locales.map((l) => `<url><loc>${esc(abs(l, e.path))}</loc>${e.lastmod ? `<lastmod>${new Date(e.lastmod).toISOString()}</lastmod>` : ""}${alt(e.path)}</url>`),
+  const urls = entries.flatMap(({ path, lastmod, langs = routing.locales }) =>
+    langs.map((l) => `<url><loc>${esc(abs(l, path))}</loc>${lastmod ? `<lastmod>${new Date(lastmod).toISOString()}</lastmod>` : ""}${alt(path, langs)}</url>`),
   )
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.join("\n")}\n</urlset>\n`
 }

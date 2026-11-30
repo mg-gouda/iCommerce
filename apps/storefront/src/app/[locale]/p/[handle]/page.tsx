@@ -5,6 +5,7 @@ import { getLocale, getTranslations } from "next-intl/server"
 import { Badge, bidi, money, qtyUnit } from "@icommerce/ui"
 import { BuyBox } from "@/components/BuyBox"
 import { Gallery } from "@/components/Gallery"
+import { Footer } from "@/components/Footer"
 import { Breadcrumbs, Header } from "@/components/Header"
 import { VendorMark } from "@/components/VendorMark"
 import { Link } from "@/i18n/navigation"
@@ -194,6 +195,7 @@ export default async function ProductPage({ params }: Props) {
           )}
         </section>
       </main>
+      <Footer />
     </>
   )
 }

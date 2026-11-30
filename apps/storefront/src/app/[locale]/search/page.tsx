@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 import { getLocale, getTranslations } from "next-intl/server"
+import { Footer } from "@/components/Footer"
 import { Breadcrumbs, Header } from "@/components/Header"
 import { ProductGrid, tileFromDoc } from "@/components/ProductGrid"
 import { Link } from "@/i18n/navigation"
@@ -56,6 +57,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
           </div>
         </div>
       </main>
+      <Footer />
     </>
   )
 }
