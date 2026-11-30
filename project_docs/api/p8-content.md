@@ -78,3 +78,19 @@ All admin mutations are written to the P7a audit log (`content.page.publish`, �
   4. the blog index and tag filter work
 
   This is the roadmap's "done when".
+
+## 7. As built (deviations and specifics)
+
+- **Response shapes.**
+  - Admin: `{ page }` / `{ post }` (raw rows, markdown bodies); lists `{ pages|posts, count, limit, offset }`; delete `{ id, object, deleted: true }`.
+  - Store item: `{ id, slug, title_en, title_ar, html_en, html_ar, seo, published_at, updated_at, langs }`; posts add `excerpt_*`, `cover_image`, `author_name`, `tags`. `GET /store/content/posts/:slug` → `{ post, prev, next }`: `prev` = next older live post, `next` = next newer.
+  - Store list item: no bodies, no html.
+- **AR fallback flag** = `langs`: `["en","ar"]` only when both `title_ar` and `body_ar` exist, else `["en"]`; store AR fields are then `null`. On `/ar` the storefront shows a short Arabic note, then the English article with `lang="en" dir="ltr"`; its canonical points at the `/en` URL.
+- **Slugs.** Reserved list also blocks `tag` (would shadow `/blog/tag/…`), `register`, `order`, `track`, `api`, `admin`, `sitemap`, `forgot-password`, `set-password`, `en`, `ar`. A duplicate slug → **409** (not 400). Pages and posts are separate namespaces.
+- **Markdown.** Raw HTML tokens are **dropped** (not escaped) by the `marked` renderer, then `sanitize-html` allowlists the rest. `h1` → `h2`, `h5`/`h6` → `h4`. Link schemes: http, https, mailto, tel, plus relative paths; protocol-relative is dropped. `rel="noopener"` everywhere, plus `nofollow` on absolute links outside `STOREFRONT_URL`. `<img>` kept only for `https:` or `${BACKEND_URL}/static/`. Rendered on every store read (no stored HTML).
+- **Publishing.** `published_at` stays when unpublishing and re-publishing. Audit actions: `content.{page|post}.{create|update|publish|unpublish|delete}` and `content.seo.update`, `data: {}`.
+- **Caching.** No webhook. Storefront content fetches use the Next data cache with `revalidate: 300`, so a publish appears within 5 minutes. `/store/content/*` GETs send the P7b public `Cache-Control` (60 s, swr 300) to anonymous callers.
+- **Storefront.** There was no footer, so `components/Footer.tsx` (navy) was added to the catalog pages (home, search, category, product, vendor, track) and the content pages. Blog tag chips = tags on the current page of posts (no tag index endpoint). Tag pages and blog pages >1 are `noindex, follow`. Pagination is `?page=n`, 12 per page. New sitemap file `/sitemaps/content.xml`; `/blog` is in `static.xml`.
+- **Admin.** Screens "Pages" (`/app/content-pages`, with the SEO defaults form below the list) and "Blog" (`/app/blog`). Images go through core `POST /admin/uploads` (cover, og image, and "Insert image" appends `![](url)` to the body).
+- **Model.** The SiteSeo singleton is the `SeoSetting` service entity (table `content_site_seo`); the first GET creates it.
+- **Tests.** Jest's swc transform keeps `import()` native (`ignoreDynamic`), so ESM-only `marked` loads under VM modules.
