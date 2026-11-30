@@ -1,19 +1,19 @@
 # Performance (P7b)
 
-Lighthouse 12, mobile preset (simulated slow 4G, 4× CPU), headless Chromium 1234 (Playwright cache), against `next build && next start` (storefront :3112, backend `medusa develop` :9112, seed-demo data, local WSL2 machine). Each page ran 3 times; the table shows the **median** (Perf runs in brackets). Recorded 2026-11-28.
+Lighthouse 12, mobile preset (simulated slow 4G, 4× CPU), headless Chromium 1234 (Playwright cache), against `next build && next start` (storefront :3112, backend `medusa develop` :9112, seed-demo data, local WSL2 machine). Each page ran 3 times; the table shows the **median** (Perf runs in brackets). Recorded 2026-11-30 on the merged branch (P7a included: Next 16.4.6, CSP + security headers).
 
 | Page | Lang | Perf | A11y | Best pr. | SEO | FCP | LCP | TBT | CLS |
 |---|---|---|---|---|---|---|---|---|---|
-| Home `/` | en | 96 [96, 94, 96] | 100 | 100 | 100 | 0.9 s | 2.7 s | 140 ms | 0 |
-| Search `/search` | en | 98 [99, 98, 96] | 100 | 100 | 100 | 0.9 s | 2.1 s | 110 ms | 0 |
-| Category `/c/carpets-rugs` | en | 97 [97, 99, 91] | 100 | 100 | 100 | 0.9 s | 2.6 s | 70 ms | 0 |
-| Product `/p/…kilim…` | en | 98 [99, 98, 95] | 100 | 100 | 100 | 1.1 s | 2.3 s | 50 ms | 0 |
-| Home | ar | 93 [92, 97, 93] | 100 | 100 | 100 | 1.5 s | 3.0 s | 70 ms | 0.02 |
-| Search | ar | 92 [92, 95, 80] | 100 | 100 | 100 | 1.5 s | 3.1 s | 80 ms | 0 |
-| Category | ar | 96 [96, 97, 86] | 100 | 100 | 100 | 1.5 s | 2.6 s | 80 ms | 0 |
-| Product | ar | 94 [94, 96, 85] | 100 | 100 | 100 | 1.7 s | 2.9 s | 110 ms | 0 |
+| Home `/` | en | 97 [97, 97, 99] | 100 | 100 | 100 | 0.9 s | 2.6 s | 60 ms | 0 |
+| Search `/search` | en | 97 [97, 97, 99] | 100 | 100 | 100 | 0.9 s | 2.6 s | 30 ms | 0 |
+| Category `/c/carpets-rugs` | en | 98 [98, 93, 98] | 100 | 100 | 100 | 0.9 s | 2.3 s | 80 ms | 0 |
+| Product `/p/…kilim…` | en | 95 [95, 99, 95] | 100 | 100 | 100 | 1.1 s | 2.9 s | 40 ms | 0 |
+| Home | ar | 94 [92, 94, 96] | 100 | 100 | 100 | 1.5 s | 3.1 s | 40 ms | 0.02 |
+| Search | ar | 96 [93, 96, 96] | 100 | 100 | 100 | 1.5 s | 2.6 s | 30 ms | 0 |
+| Category | ar | 94 [94, 92, 97] | 100 | 100 | 100 | 1.5 s | 3.0 s | 50 ms | 0 |
+| Product | ar | 93 [93, 96, 87] | 100 | 100 | 100 | 1.7 s | 3.1 s | 80 ms | 0 |
 
-The third AR runs (80–86) came from TBT spikes while other processes shared the CPU. Two isolated reruns of category/ar scored 95 and 97. Re-measure on staging hardware before launch.
+Single runs vary by about ±5 on this machine; the one sub-90 run (product/ar 87) was a TBT spike. On P7b alone (2026-11-28, pre-merge) the medians were 92–98 with the same A11y/BP/SEO. Re-measure on staging hardware before launch.
 
 Before P7b, the same pages scored Perf 87–94, A11y 98–99, BP 96 and SEO 100.
 
